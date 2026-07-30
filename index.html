@@ -1,0 +1,1836 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Archery — Archer File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+:root{
+  --ink:#16323F; --ink2:#3E555F; --mute:#7C8A91;
+  --surface:#EEF3F4; --card:#FFFFFF; --line:#CFDADE; --line2:#E4EBED;
+  --teal:#0E5A63; --alert:#A32A22; --amber:#C2703A; --green:#3F6B4A; --violet:#5B4A87;
+  --slate:#1E4B5A; --indigo:#2C4C7C; --plum:#6E3B5F; --ball:#D2622A;
+  --ok:#2E7D5B;
+  --r:3px;
+  --disp:'Archivo',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--surface); color:var(--ink);
+  font-family:var(--body); font-size:14px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- chrome ---------- */
+.top{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 18px;background:var(--ink);color:#fff;
+  position:sticky;top:0;z-index:60;flex-wrap:wrap;
+}
+.brand{font-family:var(--disp);font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.brand em{font-style:normal;opacity:.55;font-weight:500}
+.top .spacer{flex:1}
+.acadname{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#fff;padding:5px 9px;border-radius:var(--r);width:190px;font-size:12.5px;
+}
+.acadname::placeholder{color:rgba(255,255,255,.45)}
+.tbtn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;
+  padding:5px 11px;border-radius:var(--r);cursor:pointer;font-size:12px;font-weight:500;
+}
+.tbtn:hover{background:rgba(255,255,255,.2)}
+.langset{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:var(--r);overflow:hidden}
+.langset button{background:transparent;border:0;color:rgba(255,255,255,.6);padding:5px 10px;cursor:pointer;font-size:11px;font-family:var(--mono);font-weight:500}
+.langset button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+.shell{display:grid;grid-template-columns:246px 1fr;min-height:calc(100vh - 45px)}
+
+/* ---------- roster ---------- */
+.rail{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.railhead{padding:12px 14px 8px;border-bottom:1px solid var(--line2)}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.search{width:100%;margin-top:8px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:13px}
+.roster{flex:1;overflow-y:auto;padding:6px}
+.rcard{
+  display:flex;gap:9px;align-items:center;width:100%;text-align:start;
+  padding:8px 9px;border:1px solid transparent;border-radius:var(--r);
+  background:transparent;cursor:pointer;margin-bottom:2px;
+}
+.rcard:hover{background:var(--surface)}
+.rcard[aria-current="true"]{background:var(--surface);border-color:var(--line);box-shadow:inset 3px 0 0 var(--teal)}
+.rav{width:32px;height:32px;border-radius:2px;background:var(--surface);border:1px solid var(--line);
+  flex:0 0 auto;object-fit:cover;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.rmeta{min-width:0;flex:1}
+.rname{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsub{font-family:var(--mono);font-size:10px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--alert);flex:0 0 auto}
+.railfoot{padding:10px;border-top:1px solid var(--line2);display:grid;gap:6px}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:7px 11px;border-radius:var(--r);cursor:pointer;font-size:12.5px;font-weight:500;
+}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:var(--teal);border-color:var(--teal)}
+.btn.danger{color:var(--alert);border-color:#E3C9C6}
+.btn.danger:hover{background:#FBEDEB}
+
+/* ---------- main ---------- */
+.main{padding:0 0 60px;min-width:0}
+.pad{padding:18px 22px}
+
+/* athlete header */
+.ahead{background:var(--card);border-bottom:1px solid var(--line);padding:16px 22px}
+.arow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.photo{
+  width:74px;height:88px;border:1.5px dashed var(--line);border-radius:2px;background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;overflow:hidden;position:relative;
+}
+.photo:hover{border-color:var(--teal)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--mute);text-align:center;padding:4px}
+.aname{flex:1;min-width:200px}
+.aname input{
+  font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.01em;
+  border:0;border-bottom:1.5px solid var(--line2);background:transparent;width:100%;padding:2px 0;
+}
+.aname input:focus{border-bottom-color:var(--teal);outline:none}
+.amini{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.amini input{width:104px;padding:4px 7px;border:1px solid var(--line);border-radius:var(--r);font-size:12px;background:var(--surface)}
+
+
+/* sport class chip */
+.chip{flex:0 0 auto;min-width:112px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);padding:9px 12px;text-align:center}
+.chip .lab{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.chip .val{font-family:var(--disp);font-weight:800;font-size:27px;line-height:1.05;letter-spacing:-.02em;color:var(--indigo)}
+.chip .val.none{color:var(--alert);font-size:21px}
+.chip .grp{font-size:10.5px;color:var(--ink2);margin-top:1px}
+.chip .st{margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;
+  padding:2px 6px;border-radius:2px;display:inline-block}
+.chip .st.ok{background:#E4F0E9;color:#2E7D5B}
+.chip .st.due{background:#FDF3E7;color:var(--amber)}
+.chip .st.bad{background:#FBEDEB;color:var(--alert)}
+.chip .st.na{background:#EAEFF1;color:var(--mute)}
+
+/* SIGNATURE: season strip */
+.strip{margin-top:14px}
+.striplab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.striprow{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.mcell{
+  position:relative;height:42px;border:1px solid var(--line);border-radius:2px;background:var(--surface);
+  cursor:pointer;overflow:hidden;padding:0;display:block;
+}
+.mcell:hover{border-color:var(--green)}
+.mfill{position:absolute;left:0;right:0;bottom:0;background:var(--green);opacity:.22}
+.mcell.done .mfill{opacity:.4}
+.mcell b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);
+  font-size:10px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+.mcell.now{border-color:var(--ink);border-width:1.5px}
+.mcell.now b{color:var(--ink)}
+.mcell.empty b{color:var(--mute)}
+
+/* tabs */
+.tabs{display:flex;gap:0;background:var(--card);border-bottom:1px solid var(--line);padding:0 22px;overflow-x:auto}
+.tab{
+  border:0;background:transparent;padding:11px 14px;cursor:pointer;white-space:nowrap;
+  font-size:12.5px;font-weight:500;color:var(--ink2);border-bottom:2.5px solid transparent;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--c)}
+.tab .ar{font-size:12px;opacity:.75;margin-inline-start:6px}
+
+/* blocks */
+.sec{margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 13px;background:var(--c);color:#fff}
+.sech .en{font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+.sech .ar{font-size:13px;font-weight:500}
+.secb{padding:13px}
+.hint{font-size:11.5px;color:var(--mute);margin:-4px 0 10px}
+
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flab{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.flab .en{font-size:10.5px;font-weight:600;letter-spacing:.01em}
+.flab .ar{font-size:11px;color:var(--teal);font-weight:500}
+.f input,.f textarea,.f select{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  padding:6px 8px;font-size:13px;width:100%;
+}
+.f textarea{resize:vertical;min-height:58px;line-height:1.5}
+.f input:focus,.f textarea:focus,.f select:focus{background:#fff;border-color:var(--teal);outline:none}
+
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:5px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line2);
+  border-radius:var(--r);cursor:pointer;background:var(--surface)}
+.chk:hover{border-color:var(--line)}
+.chk input{margin:2px 0 0;accent-color:var(--c);flex:0 0 auto;width:14px;height:14px}
+.chk.on{background:#fff;border-color:var(--c);box-shadow:inset 2px 0 0 var(--c)}
+.chk .en{font-size:11.5px;line-height:1.25;display:block}
+.chk .ar{font-size:11.5px;color:var(--teal);line-height:1.35;display:block}
+.chk.wide{align-items:center}
+.chk.wide .en{font-size:12.5px}
+
+/* grid tables */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{
+  background:var(--surface);border:1px solid var(--line2);padding:5px 6px;text-align:start;
+  font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);
+}
+.tbl th .ar{display:block;font-size:11px;color:var(--teal);text-transform:none;letter-spacing:0;font-weight:500}
+.tbl td{border:1px solid var(--line2);padding:0;vertical-align:middle}
+.tbl td.lab{padding:5px 7px;background:var(--surface);font-size:11.5px}
+.tbl td.lab .ar{display:block;font-size:11.5px;color:var(--teal)}
+.tbl td input{border:0;background:transparent;width:100%;padding:6px 7px;font-size:12.5px}
+.tbl td input:focus{background:#fff;outline:1.5px solid var(--teal);outline-offset:-1.5px}
+.tblwrap{overflow-x:auto}
+.tbl td.ctr{text-align:center;padding:4px}
+
+/* score segmented */
+.score{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.score button{
+  border:0;background:#fff;width:22px;height:24px;cursor:pointer;font-family:var(--mono);
+  font-size:10.5px;color:var(--mute);border-inline-end:1px solid var(--line2);padding:0;
+}
+.score button:last-child{border-inline-end:0;width:26px}
+.score button:hover{background:var(--surface)}
+.score button[aria-pressed="true"]{background:var(--c);color:#fff;font-weight:600}
+
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
+.stat b{display:block;font-family:var(--disp);font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.stat .ar{font-size:11.5px;color:var(--teal)}
+.stat.warn b{color:var(--alert)}
+.flags{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.flag{display:flex;gap:10px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line2);cursor:pointer}
+.flag:last-child{border-bottom:0}
+.flag:hover{background:var(--surface)}
+.flag .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 6px;border-radius:2px;background:#FBEDEB;color:var(--alert);flex:0 0 auto}
+.flag .tag.soft{background:#FDF3E7;color:var(--amber)}
+.flag .nm{font-weight:600;font-size:13px}
+.flag .ds{font-size:11.5px;color:var(--mute)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.empty h2{font-family:var(--disp);color:var(--ink);font-size:18px;margin:0 0 6px}
+
+.savebar{position:fixed;bottom:0;inset-inline:0;background:var(--ink);color:#fff;padding:7px 22px;
+  display:flex;gap:14px;align-items:center;font-size:11.5px;z-index:50}
+.savebar .spacer{flex:1}
+.savebar .st{font-family:var(--mono);font-size:10px;letter-spacing:.08em;opacity:.7}
+.savebar .st.on{opacity:1;color:#8FD3B0}
+
+
+/* attachments */
+.docs{display:grid;gap:6px}
+.doc{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line2);
+  border-radius:var(--r);background:var(--surface)}
+.doc.miss{border-style:dashed;background:transparent}
+.doc .ic{width:26px;height:30px;border-radius:2px;flex:0 0 auto;display:grid;place-items:center;
+  font-family:var(--mono);font-size:8px;font-weight:600;color:#fff;background:var(--ink2);letter-spacing:.02em}
+.doc.miss .ic{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.doc .nm{flex:1;min-width:0}
+.doc .t1{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .t1 .ar{margin-inline-start:7px;color:var(--teal);font-weight:400}
+.doc .t2{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.doc .act{display:flex;gap:5px;flex:0 0 auto}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:4px 9px;
+  font-size:11.5px;cursor:pointer}
+.mini:hover{border-color:var(--ink2)}
+.mini.rm{color:var(--alert);border-color:#E3C9C6}
+.mini.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.addbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.addbar select{border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;font-size:12px;background:var(--surface)}
+.cap{font-family:var(--mono);font-size:9.5px;color:var(--mute);letter-spacing:.04em}
+.cap.warn{color:var(--alert)}
+.f input.calc{background:#E7EEF0;color:var(--ink2);cursor:default;font-weight:600}
+.f input.calc:focus{background:#E7EEF0;border-color:var(--line)}
+
+/* assessment chart */
+.chartwrap{display:block}
+.chartwrap svg{width:100%;height:auto;max-width:680px;display:block}
+.dtab{margin-top:16px}
+.legend{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.legend span{font-size:11.5px;font-family:var(--mono);letter-spacing:.03em}
+.dtab{min-width:0}
+.dtab table{width:100%;border-collapse:collapse;font-size:12px}
+.dtab th{text-align:start;font-size:9.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--line)}
+.dtab td{padding:5px 6px;border-bottom:1px solid var(--line2)}
+.dtab td.n{font-family:var(--mono);text-align:center;width:46px}
+.dtab .up{color:var(--ok);font-weight:600}
+.dtab .dn{color:var(--alert);font-weight:600}
+
+/* language modes */
+body[data-lang="en"] .ar{display:none!important}
+body[data-lang="ar"] .en{display:none!important}
+body[data-lang="ar"] .shell{direction:rtl}
+body[data-lang="ar"] .aname input{font-family:var(--body)}
+
+@media (max-width:840px){
+  .shell{grid-template-columns:1fr}
+  .rail{border-right:0;border-bottom:1px solid var(--line);max-height:210px}
+  .fgrid{grid-template-columns:repeat(6,1fr)}
+  .pad{padding:14px}
+  .ahead{padding:14px}
+  .tabs{padding:0 10px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10px}
+  .top,.rail,.tabs,.savebar,.noprint{display:none!important}
+  .shell{display:block}
+  .main{padding:0}
+  .pad{padding:0}
+  .ahead{border:0;padding:0 0 8px}
+  .sec{break-inside:avoid;border-color:#999;margin-bottom:9px}
+  .sech{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mfill,.chk.on,.score button[aria-pressed="true"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .f input,.f textarea,.tbl td input{background:#fff;border-color:#bbb}
+  .printall .sec{display:block!important}
+  .hint{display:none}
+}
+</style>
+
+<div class="top">
+  <div class="brand">Para&nbsp;Archery <em>· archer file</em></div>
+  <input class="acadname" id="acad" placeholder="Club name / اسم النادي">
+  <div class="spacer"></div>
+  <div class="langset" role="group" aria-label="Language">
+    <button data-lang="both" aria-pressed="true">EN+ع</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="ar" aria-pressed="false">ع</button>
+  </div>
+  <button class="tbtn" id="btnPdfOut">Write to PDF</button>
+  <button class="tbtn" id="btnPdfIn">Read from PDF</button>
+  <button class="tbtn" id="btnPrint">Print file</button>
+  <button class="tbtn" id="btnExport">Backup</button>
+  <button class="tbtn" id="btnImport">Restore</button>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="railhead">
+      <div class="eyebrow">Archers <span id="cnt"></span></div>
+      <input class="search" id="search" placeholder="Search name or file no.">
+    </div>
+    <div class="roster" id="roster"></div>
+    <div class="railfoot">
+      <button class="btn pri" id="btnAdd">+ Add archer</button>
+      <button class="btn" id="btnDash">Club overview</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="savebar">
+  <span class="st" id="saveSt">ready</span>
+  <span class="spacer"></span>
+  <span style="opacity:.6">Medical and classification data. Stored in this app only — take a backup weekly.</span>
+</div>
+
+<input type="file" id="fileIn" accept="application/json" hidden>
+<input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="pdfIn" accept="application/pdf" hidden>
+<input type="file" id="docIn" multiple hidden>
+
+<script>
+/* =======================================================================
+   Bilingual athlete file. Storage: window.storage (private to this user).
+   Keys:  meta            -> {academy}
+          roster          -> [{id,name,fileNo,summary}]
+          ath:<id>        -> {values:{}, photo:dataURL}
+   ======================================================================= */
+
+/* ===== PARA ARCHERY — ARCHER FILE SCHEMA ========================== */
+const MONTHS = [['Jan','يناير'],['Feb','فبراير'],['Mar','مارس'],['Apr','أبريل'],
+                ['May','مايو'],['Jun','يونيو'],['Jul','يوليو'],['Aug','أغسطس'],
+                ['Sep','سبتمبر'],['Oct','أكتوبر'],['Nov','نوفمبر'],['Dec','ديسمبر']];
+const MKEY = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+
+/* ---------- schema helpers ---------- */
+const F  = (k,en,ar,w=4,t='text') => ({t,k,en,ar,w});
+const TA = (k,en,ar,w=12)         => ({t:'area',k,en,ar,w});
+const CH = (en,ar,items,wide)     => ({t:'checks',en,ar,items,wide});
+const GR = (k,en,ar,cols,rows,hint) => ({t:'grid',k,en,ar,cols,rows,hint});
+const S  = (en,ar,c,blocks)       => ({en,ar,c,blocks});
+
+const SCORE_COLS = [
+  {en:'Start',ar:'البداية',kind:'score',w:'86px'},
+  {en:'Mid',ar:'المنتصف',kind:'score',w:'86px'},
+  {en:'End',ar:'النهاية',kind:'score',w:'86px'},
+  {en:'Evidence — what you saw',ar:'الملاحظة',kind:'text'}
+];
+const domain = (k,en,ar,rows) => GR(k,en,ar,
+  [{en:'Element',ar:'العنصر',kind:'label',w:'34%'},...SCORE_COLS], rows);
+
+const SECTIONS = [
+/* ============================================== 1 FIELD-OF-PLAY CARD */
+S('Field-of-play card','بطاقة ميدان الرماية','var(--alert)',[
+  {t:'note',en:'For whoever is on the shooting line with this archer — coach, agent or spotter. Readable in 30 seconds.',
+        ar:'لمن يقف مع الرامي على خط الرماية — المدرب أو المساعد أو المراقب — يقرأ خلال ٣٠ ثانية'},
+  {t:'fields',en:'Club & supervision',ar:'النادي والإشراف',items:[
+    F('fc.club','Club / centre','النادي أو المركز',4),
+    F('fc.squad','Training group','مجموعة التدريب',4),
+    F('fc.coach','Coach','المدرب',4),
+    F('fc.agent','Agent, assistant or spotter on the line','المساعد أو المراقب على الخط',6),
+    F('fc.detail','Shooting line position and detail','موضع الرماية والفوج',3),
+    F('fc.updated','Card updated on','تاريخ التحديث',3,'date')]},
+  {t:'callout',en:'RANGE SAFETY — confirm before every session that this archer can receive and act on the whistle signals, or that someone is assigned to relay them.',
+        ar:'سلامة الميدان — تأكد قبل كل حصة أن الرامي يستقبل إشارات الصافرة وينفذها أو أن هناك من ينقلها له'},
+  CH('How this archer receives range signals','كيف يستقبل الرامي إشارات الميدان',[
+    ['sg.hear','Hears the whistle clearly','يسمع الصافرة بوضوح'],
+    ['sg.deaf','Hearing impairment — needs a visual signal','إعاقة سمعية — يحتاج إشارة بصرية'],
+    ['sg.vi','Vision impairment — needs a spoken or touch signal','إعاقة بصرية — يحتاج إشارة صوتية أو لمسية'],
+    ['sg.relay','Needs a named person to relay every signal','يحتاج شخصا محددا لنقل كل إشارة'],
+    ['sg.light','Uses the light system','يستخدم نظام الإضاءة'],
+    ['sg.confirm','Confirm understanding before each end','التأكد من فهمه قبل كل رمية']]),
+  CH('Assistance needed on the line','المساعدة المطلوبة على الخط',[
+    ['as.guide','Guiding to and from the line','التوجيه من وإلى الخط'],
+    ['as.spot','Spotter to call arrow placement','مراقب لتحديد موضع السهم'],
+    ['as.nock','Assistant to nock arrows','مساعد لتركيب السهام'],
+    ['as.load','Assistant to load or hold the bow','مساعد لحمل القوس'],
+    ['as.retrieve','Assistant to retrieve arrows','مساعد لجمع السهام'],
+    ['as.score','Help reading or recording the score','مساعدة في قراءة أو تسجيل النتيجة'],
+    ['as.strap','Help applying strapping','مساعدة في تركيب الأحزمة'],
+    ['as.chair','Help positioning the chair or stool','مساعدة في وضع الكرسي'],
+    ['as.transfer','Help with transfers','مساعدة في الانتقال'],
+    ['as.evac','Cannot evacuate the field alone','لا يستطيع إخلاء الميدان بمفرده'],
+    ['as.none','No assistance needed','لا يحتاج مساعدة'],
+    ['as.approved','Assistance is declared and approved','المساعدة معلنة ومعتمدة']]),
+  CH('Medical alerts','تنبيهات طبية',[
+    ['al.ad','Autonomic dysreflexia risk','خطر الخلل الذاتي الانعكاسي'],
+    ['al.sore','Pressure sore risk — long time seated','خطر تقرحات الضغط'],
+    ['al.thermo','Cannot regulate temperature','اضطراب تنظيم الحرارة'],
+    ['al.heat','Heat and sun exposure limit','حد التعرض للحرارة والشمس'],
+    ['al.seiz','Seizures','تشنجات'],
+    ['al.card','Heart condition','حالة قلبية'],
+    ['al.diab','Diabetes','سكري'],
+    ['al.shoulder','Shoulder or rotator cuff limit','حد إجهاد الكتف'],
+    ['al.spasm','Spasticity or spasm','تشنج عضلي'],
+    ['al.bladder','Bladder or catheter management','إدارة المثانة أو القسطرة'],
+    ['al.bone','Fracture or dislocation risk','خطر الكسر أو الخلع'],
+    ['al.latex','Latex allergy','حساسية اللاتكس']]),
+  TA('fc.warn','Warning signs to stop shooting — what this archer looks like when something is wrong',
+     'علامات إيقاف الرماية — كيف يبدو الرامي عند وجود مشكلة'),
+  TA('fc.action','Emergency action, in order. Include how the bow is made safe and where medication is kept.',
+     'إجراء الطوارئ بالترتيب — كيف يؤمن القوس ومكان الدواء'),
+  {t:'fields',en:'Medication & heat plan',ar:'الدواء وخطة الحرارة',items:[
+    F('fc.med','Medication on the field','الدواء في الميدان',4),
+    F('fc.medwho','Who administers it','من يعطيه',4),
+    F('fc.allergy','Allergies & reaction','الحساسية ورد الفعل',4),
+    F('fc.heat','Shade, cooling and hydration plan for a long shooting day',
+      'خطة الظل والتبريد والترطيب ليوم رماية طويل',12)]},
+  GR('fc.contacts','Call in this order','الاتصال بهذا الترتيب',
+    [{en:'Priority',ar:'الأولوية',kind:'label',w:'15%'},{en:'Name',ar:'الاسم',kind:'text'},
+     {en:'Relationship',ar:'الصفة',kind:'text'},{en:'Phone',ar:'الهاتف',kind:'text'},
+     {en:'Alt. phone',ar:'هاتف بديل',kind:'text'}],
+    [{en:'1',ar:'١'},{en:'2',ar:'٢'},{en:'Team manager',ar:'مدير الفريق'},{en:'Hospital',ar:'المستشفى'}])
+]),
+
+/* ========================================== 2 REGISTRATION & MEDICAL */
+S('Registration & medical','التسجيل والطبي','var(--slate)',[
+  {t:'note',en:'Restricted. Head coach and club administrator only.',ar:'مقيد — المدرب الرئيسي وإداري النادي فقط'},
+  {t:'fields',en:'Archer identification',ar:'بيانات الرامي',items:[
+    F('id.nar','Full name (Arabic)','الاسم بالعربية',6),
+    F('id.dob','Date of birth','تاريخ الميلاد',3,'date'),
+    F('id.age','Age (from date of birth)','العمر (يحسب من تاريخ الميلاد)',3),
+    F('id.gender','Gender','الجنس',3),
+    F('id.nat','Nationality','الجنسية',3),
+    F('id.eid','Emirates ID','رقم الهوية',3),
+    F('id.joined','Joined the club','تاريخ الانضمام',3,'date'),
+    F('id.passno','Passport number','رقم جواز السفر',4),
+    F('id.passexp','Passport expires','انتهاء الجواز',4,'date'),
+    F('id.lang','Preferred language','لغة التواصل',4)]},
+  {t:'fields',en:'Contact',ar:'التواصل',items:[
+    F('ct.mobile','Mobile','الجوال',4),
+    F('ct.email','Email','البريد الإلكتروني',4),
+    F('ct.emirate','Emirate','الإمارة',4),
+    F('ct.addr','Address / area','العنوان والمنطقة',6),
+    F('ct.work','Work or study commitments','ارتباطات العمل أو الدراسة',6),
+    F('ct.kin','Next of kin — name & phone','أقرب الأقارب — الاسم والهاتف',6),
+    F('ct.avail','Days and times available to train','الأيام والأوقات المتاحة',6)]},
+  {t:'fields',en:'Diagnosis & impairment',ar:'التشخيص والإعاقة',items:[
+    F('dx.primary','Primary diagnosis','التشخيص الأساسي',6),
+    F('dx.year','Year of onset','سنة الحدوث',3),
+    F('dx.cause','Congenital or acquired','خلقي أم مكتسب',3),
+    F('dx.level','Level / severity (e.g. SCI level, amputation level)','المستوى أو الشدة',6),
+    F('dx.progress','Progressive condition? Expected change','هل الحالة تقدمية؟ التغير المتوقع',6)]},
+  CH('Eligible impairment type','نوع الإعاقة المؤهلة',[
+    ['imp.power','Impaired muscle power','ضعف القوة العضلية'],
+    ['imp.rom','Impaired passive range of movement','محدودية المدى الحركي'],
+    ['imp.limb','Limb deficiency','نقص أو بتر طرف'],
+    ['imp.leg','Leg length difference','اختلاف طول الساقين'],
+    ['imp.short','Short stature','قصر القامة'],
+    ['imp.tone','Hypertonia','فرط التوتر العضلي'],
+    ['imp.ataxia','Ataxia','ترنح'],
+    ['imp.athet','Athetosis','كنع'],
+    ['imp.vision','Vision impairment','إعاقة بصرية']]),
+  CH('Conditions relevant to shooting','حالات تؤثر على الرماية',[
+    ['h.ad','Autonomic dysreflexia','الخلل الذاتي الانعكاسي'],
+    ['h.sore','Pressure sores — history','تاريخ تقرحات الضغط'],
+    ['h.shoulder','Shoulder / rotator cuff injury','إصابة الكتف'],
+    ['h.back','Back or trunk pain','ألم الظهر أو الجذع'],
+    ['h.wrist','Wrist, elbow or hand condition','حالة الرسغ أو المرفق أو اليد'],
+    ['h.spasm','Spasticity','تشنج عضلي'],
+    ['h.epi','Epilepsy','صرع'],
+    ['h.card','Cardiac','قلبية'],
+    ['h.diab','Diabetes','سكري'],
+    ['h.thermo','Thermoregulation','تنظيم الحرارة'],
+    ['h.bladder','Bladder or bowel management','إدارة المثانة أو الأمعاء'],
+    ['h.vision','Vision — acuity and field','البصر — الحدة والمجال']]),
+  GR('med.list','Medication','الأدوية',
+    [{en:'Medication',ar:'الدواء',kind:'text'},{en:'Dose',ar:'الجرعة',kind:'text',w:'13%'},
+     {en:'When taken',ar:'وقت الجرعة',kind:'text',w:'15%'},
+     {en:'TUE needed',ar:'يحتاج إعفاء',kind:'check',w:'9%'},
+     {en:'Effect on shooting',ar:'الأثر على الرماية',kind:'text'}],
+    [null,null,null,null],
+    'Beta blockers and some muscle relaxants are prohibited in archery. Check every medication before the season.'),
+  {t:'fields',en:'Allergies & procedures',ar:'الحساسية والإجراءات',items:[
+    F('dx.allergy','Allergies & reaction','الحساسية ورد الفعل',6),
+    F('dx.surgery','Surgery / injections / recent procedures + date','عمليات أو حقن حديثة والتاريخ',6)]},
+  GR('med.team','Clinical & support team','الفريق الطبي والمساند',
+    [{en:'Role',ar:'الدور',kind:'label',w:'18%'},{en:'Name',ar:'الاسم',kind:'text'},
+     {en:'Centre',ar:'المركز',kind:'text'},{en:'Contact',ar:'التواصل',kind:'text'},
+     {en:'Frequency',ar:'التكرار',kind:'text',w:'13%'}],
+    [{en:'Physician',ar:'الطبيب'},{en:'Physiotherapist',ar:'العلاج الطبيعي'},
+     {en:'Strength & conditioning',ar:'اللياقة والقوة'},{en:'Psychologist',ar:'الأخصائي النفسي'}]),
+  {t:'fields',en:'Medical clearance — no shooting before this is signed',ar:'الموافقة الطبية — لا رماية قبل التوقيع',items:[
+    F('clr.date','Cleared on','تاريخ الموافقة',4,'date'),
+    F('clr.expires','Clearance valid until','صالحة حتى',4,'date'),
+    F('clr.by','Cleared by (name & licence no.)','الطبيب ورقم الترخيص',4),
+    F('clr.limits','Cleared to compete with these limitations','مسموح بالمنافسة ضمن هذه القيود',12)]},
+  {t:'fields',en:'Federation registration',ar:'التسجيل الاتحادي',items:[
+    F('lic.fed','National federation','الاتحاد الوطني',4),
+    F('lic.no','Licence / registration no.','رقم الترخيص',4),
+    F('lic.until','Licence valid until','الترخيص صالح حتى',4,'date'),
+    F('lic.wa','World Archery athlete ID','رقم الرامي الدولي',4),
+    F('lic.wrank','World ranking','التصنيف العالمي',4),
+    F('lic.nrank','National ranking','التصنيف الوطني',4)]},
+  CH('Anti-doping','مكافحة المنشطات',[
+    ['ad.edu','Completed anti-doping education','أكمل التوعية بمكافحة المنشطات'],
+    ['ad.beta','Understands that beta blockers are prohibited in archery','يعلم أن حاصرات بيتا محظورة في الرماية'],
+    ['ad.check','Knows how to check a medication','يعرف كيفية فحص الدواء'],
+    ['ad.tue','Has a Therapeutic Use Exemption in place','لديه إعفاء للاستخدام العلاجي'],
+    ['ad.where','In a registered testing pool','ضمن مجموعة الفحص المسجلة'],
+    ['ad.supp','Declares all supplements taken','يصرح بجميع المكملات']]),
+  {t:'fields',en:'Therapeutic Use Exemption',ar:'الإعفاء للاستخدام العلاجي',items:[
+    F('tue.sub','Substance covered','المادة المشمولة',4),
+    F('tue.granted','Granted on','تاريخ المنح',4,'date'),
+    F('tue.expires','Expires on','تاريخ الانتهاء',4,'date')]},
+  CH('Consent — signed by the archer','الموافقات — يوقعها الرامي',[
+    ['k.part','I consent to take part in club training and competition','أوافق على المشاركة في التدريب والمنافسة'],
+    ['k.emer','I consent to emergency medical treatment if I cannot respond','أوافق على العلاج الطارئ إذا تعذر ردي'],
+    ['k.acc','The medical information given here is complete and accurate','المعلومات الطبية كاملة وصحيحة'],
+    ['k.inform','I will inform the club of any change in health or medication','ألتزم بإبلاغ النادي بأي تغيير صحي أو دوائي'],
+    ['k.class','Information may be shared with a classification panel','يسمح بمشاركة المعلومات مع لجنة التصنيف'],
+    ['k.fed','Information may be shared with the federation and anti-doping authority','يسمح بمشاركتها مع الاتحاد وجهة مكافحة المنشطات'],
+    ['k.media','Photos and video may be used by the club and in media','يسمح باستخدام الصور والفيديو'],
+    ['k.travel','I consent to travel with club staff to competitions','أوافق على السفر مع طاقم النادي'],
+    ['k.data','I consent to the club storing this record','أوافق على حفظ النادي لهذا الملف']],true),
+  {t:'fields',en:'Signature & data protection',ar:'التوقيع وحماية البيانات',items:[
+    F('dp.signed','Consent signed on','تاريخ التوقيع',4,'date'),
+    F('dp.retain','Record retained until','يحفظ حتى',4,'date'),
+    F('dp.owner','Person responsible for this record','المسؤول عن الملف',4),
+    F('dp.support','Supporter or legal guardian, if the archer uses one','المساند أو الوصي إن وجد',6),
+    F('dp.withdraw','Consent withdrawn — what and when','سحب الموافقة — ماذا ومتى',6)]},
+  CH('Documents on file','المستندات المرفقة',[
+    ['doc.passport','Passport copy','صورة جواز السفر'],
+    ['doc.eid','Emirates ID copy','صورة الهوية'],
+    ['doc.medical','Medical report & clearance','التقرير الطبي والموافقة'],
+    ['doc.classcert','Classification card / certificate','بطاقة أو شهادة التصنيف'],
+    ['doc.licence','Federation licence','الترخيص الاتحادي'],
+    ['doc.devices','Approved assistive device list','قائمة الأجهزة المساعدة المعتمدة'],
+    ['doc.tue','TUE certificate','شهادة الإعفاء العلاجي'],
+    ['doc.insurance','Insurance certificate','وثيقة التأمين']]),
+  {t:'files',group:'reg',en:'Attached documents',ar:'الملفات المرفقة',
+   hint:'Upload from your computer. The boxes above tick themselves when a file is attached.',
+   cats:[['passport','Passport copy','صورة جواز السفر'],
+         ['eid','Emirates ID copy','صورة الهوية'],
+         ['medical','Medical report & clearance','التقرير الطبي والموافقة'],
+         ['classcert','Classification card / certificate','بطاقة التصنيف'],
+         ['licence','Federation licence','الترخيص الاتحادي'],
+         ['devices','Approved assistive device list','قائمة الأجهزة المساعدة'],
+         ['tue','TUE certificate','شهادة الإعفاء العلاجي'],
+         ['insurance','Insurance certificate','وثيقة التأمين']]}
+]),
+
+/* ================================= 3 CLASSIFICATION & ASSISTIVE DEVICES */
+S('Classification & devices','التصنيف والأجهزة المساعدة','var(--indigo)',[
+  {t:'callout',en:'EVERY assistive device — strapping, release aid, chair, prosthetic adapter — must appear on the classification card. A device used but not listed can cost the archer the competition.',
+        ar:'كل جهاز مساعد يجب أن يظهر في بطاقة التصنيف — استخدام جهاز غير مدرج قد يكلف الرامي البطولة'},
+  {t:'fields',en:'Sport class',ar:'الفئة الرياضية',items:[
+    F('cls.class','Sport class (W1 / Open / VI1 / VI2 / VI3)','الفئة الرياضية',3),
+    F('cls.status','Class status (N / R / C)','حالة الفئة',3),
+    F('cls.review','Review date, if any','تاريخ المراجعة إن وجد',3,'date'),
+    F('cls.date','Classified on','تاريخ التصنيف',3,'date'),
+    F('cls.event','Classified at (event / panel)','جهة أو بطولة التصنيف',6),
+    F('cls.panel','Classifiers','المصنفون',6),
+    F('cls.card','Classification card held? Reference number','بطاقة التصنيف ورقمها',6),
+    F('cls.category','Competition category (e.g. Compound Open, W1, VI2)','فئة المنافسة',6)]},
+  CH('Shooting position','وضعية الرماية',[
+    ['pos.wc','Wheelchair','كرسي متحرك'],
+    ['pos.stool','Stool or shooting chair','كرسي أو مقعد رماية'],
+    ['pos.stand','Standing','وقوف'],
+    ['pos.standsup','Standing with support','وقوف بمساند'],
+    ['pos.lean','Permitted to lean on a support','مسموح بالاستناد']]),
+  GR('dev.list','Assistive devices — as listed on the classification card','الأجهزة المساعدة كما في بطاقة التصنيف',
+    [{en:'Device',ar:'الجهاز',kind:'label',w:'24%'},{en:'Used?',ar:'مستخدم؟',kind:'check',w:'9%'},
+     {en:'Description as approved',ar:'الوصف المعتمد',kind:'text'},
+     {en:'On the card?',ar:'مدرج بالبطاقة؟',kind:'check',w:'11%'},
+     {en:'Approved on',ar:'تاريخ الاعتماد',kind:'text',w:'14%'}],
+    [{en:'Trunk / body strapping',ar:'أحزمة الجذع أو الجسم'},
+     {en:'Leg or foot strapping',ar:'أحزمة الساق أو القدم'},
+     {en:'Bow-arm strapping or splint',ar:'حزام أو جبيرة ذراع القوس'},
+     {en:'Release aid',ar:'أداة الإطلاق'},
+     {en:'Mouth tab or shoulder release',ar:'أداة الفم أو الكتف'},
+     {en:'Prosthetic adapter',ar:'وصلة الطرف الصناعي'},
+     {en:'Wheelchair or shooting stool',ar:'الكرسي أو مقعد الرماية'},
+     {en:'Backrest',ar:'مسند الظهر'},
+     {en:'Bow support or stand',ar:'حامل القوس'},
+     {en:'Other',ar:'أخرى'}],
+    'If a device is used but not on the card, fix that before the next competition entry.'),
+  TA('cls.profile','Functional profile that matters at the shooting line — trunk control, draw arm, grip, balance, endurance',
+     'الملف الوظيفي على خط الرماية — التحكم بالجذع وذراع السحب والقبضة والتوازن والتحمل'),
+  {t:'fields',en:'Vision impaired archers',ar:'الرماة ذوو الإعاقة البصرية',items:[
+    F('vi.class','VI class and visual acuity','فئة الإعاقة البصرية وحدة البصر',4),
+    F('vi.blind','Blindfold required?','هل العصابة مطلوبة؟',4),
+    F('vi.tactile','Tactile sight setup','إعداد المشهد اللمسي',4),
+    F('vi.spotter','Named spotter and how they communicate','المراقب وطريقة التواصل معه',12)]}
+]),
+
+/* ============================================== 4 BOW & EQUIPMENT */
+S('Bow & equipment','القوس والمعدات','var(--plum)',[
+  {t:'note',en:'Draw weight and sight rules differ by class. Check the current World Archery rulebook edition before an event — the limits here are prompts, not authority.',
+        ar:'قوة السحب وقواعد المشهد تختلف حسب الفئة — راجع اللوائح الحالية قبل البطولة'},
+  {t:'fields',en:'Bow',ar:'القوس',items:[
+    F('eq.bowtype','Bow type (recurve / compound)','نوع القوس',3),
+    F('eq.riser','Riser make & model','مقبض القوس',5),
+    F('eq.limbs','Limbs make & poundage','الأذرع والقوة',4),
+    F('eq.draw','Draw weight on fingers or at release (lbs)','قوة السحب (رطل)',3),
+    F('eq.drawlen','Draw length (in)','طول السحب (إنش)',3),
+    F('eq.distance','Competition distance & target face','مسافة المنافسة ووجه الهدف',6)]},
+  {t:'fields',en:'Sight & aiming',ar:'المشهد والتصويب',items:[
+    F('eq.sight','Sight make & model','المشهد',4),
+    F('eq.scope','Scope magnification, if any','التكبير إن وجد',4),
+    F('eq.peep','Peep sight','فتحة النظر',4),
+    F('eq.clicker','Clicker','المؤشر الصوتي',4),
+    F('eq.stab','Stabiliser setup','إعداد الموازنات',8)]},
+  {t:'fields',en:'Arrows & release',ar:'السهام والإطلاق',items:[
+    F('eq.arrow','Arrow make & spine','السهام والصلابة',4),
+    F('eq.arrowlen','Arrow length & point weight','طول السهم ووزن الرأس',4),
+    F('eq.fletch','Fletching & nock','الريش والحز',4),
+    F('eq.release','Release aid or tab / glove','أداة الإطلاق أو القفاز',6),
+    F('eq.spare','Spare equipment carried','المعدات الاحتياطية',6)]},
+  GR('eq.tune','Tuning and maintenance log','سجل الضبط والصيانة',
+    [{en:'Date',ar:'التاريخ',kind:'text',w:'13%'},{en:'What was changed',ar:'ما الذي تغير',kind:'text'},
+     {en:'Why',ar:'السبب',kind:'text'},{en:'Effect on the group',ar:'الأثر على التجميع',kind:'text'}],
+    [null,null,null,null,null,null],
+    'String, cables, nocking point, brace height, arrow spine — record every change and what it did.'),
+  {t:'fields',en:'Service dates',ar:'تواريخ الصيانة',items:[
+    F('eq.string','String changed on','تغيير الوتر',4,'date'),
+    F('eq.cable','Cables changed on','تغيير الكابلات',4,'date'),
+    F('eq.serve','Serving checked on','فحص التلبيس',4,'date')]},
+  CH('Equipment compliance','مطابقة المعدات',[
+    ['ec.draw','Draw weight within the limit for this class','قوة السحب ضمن حد الفئة'],
+    ['ec.sight','Sight and magnification legal for this class','المشهد والتكبير مطابقان للفئة'],
+    ['ec.release','Release aid permitted for this class','أداة الإطلاق مسموحة للفئة'],
+    ['ec.devices','All assistive devices match the classification card','الأجهزة مطابقة لبطاقة التصنيف'],
+    ['ec.arrows','Arrows marked and within specification','السهام مؤشرة ومطابقة'],
+    ['ec.chair','Chair or stool within the rules','الكرسي مطابق للوائح'],
+    ['ec.inspect','Passed equipment inspection at last event','اجتاز فحص المعدات'],
+    ['ec.clothing','Clothing meets competition rules','الملابس مطابقة للوائح']]),
+  {t:'fields',en:'Equipment inspection',ar:'فحص المعدات',items:[
+    F('ec.date','Last inspection on','آخر فحص',4,'date'),
+    F('ec.where','Inspected at','جهة الفحص',4),
+    F('ec.issues','Issues raised and how they were fixed','الملاحظات وكيف عولجت',4)]},
+  TA('eq.notes','Anything a stand-in coach must know about this setup','ما يجب أن يعرفه المدرب البديل عن هذا الإعداد')
+]),
+
+/* ============================================= 5 SHOOTING ASSESSMENT */
+S('Shooting assessment','تقييم الرماية','var(--amber)',[
+  {t:'note',en:'1 not yet · 2 with heavy support · 3 inconsistent · 4 reliable in training · 5 reliable under competition pressure · — not applicable to this class. Score the archer against their own last score.',
+        ar:'١ غير متاح · ٢ بدعم كبير · ٣ غير ثابت · ٤ ثابت في التدريب · ٥ ثابت تحت ضغط المنافسة · — لا ينطبق. قارن الرامي بنفسه'},
+  domain('sh.pos','A. Set-up & position','أ. الإعداد والوضعية',[
+    {en:'Consistent chair, stool or stance position',ar:'ثبات وضع الكرسي أو الوقوف'},
+    {en:'Strapping applied the same way every time',ar:'تركيب الأحزمة بنفس الطريقة'},
+    {en:'Stable base through the shot',ar:'قاعدة ثابتة أثناء الرمية'},
+    {en:'Bow hand and grip consistent',ar:'ثبات قبضة يد القوس'},
+    {en:'Head and eye position repeatable',ar:'تكرار وضع الرأس والعين'}]),
+  domain('sh.draw','B. Draw, anchor & alignment','ب. السحب والتثبيت والاستقامة',[
+    {en:'Smooth, controlled draw',ar:'سحب سلس ومتحكم به'},
+    {en:'Reaches full draw without strain',ar:'الوصول للسحب الكامل دون إجهاد'},
+    {en:'Anchor point is the same every shot',ar:'ثبات نقطة التثبيت'},
+    {en:'Line and alignment through the shot',ar:'الاستقامة أثناء الرمية'},
+    {en:'Holds steady at full draw',ar:'الثبات عند السحب الكامل'},
+    {en:'Uses back tension, not arm only',ar:'استخدام شد الظهر لا الذراع فقط'}]),
+  domain('sh.aim','C. Aiming & sight picture','ج. التصويب وصورة المشهد',[
+    {en:'Settles the sight without forcing',ar:'استقرار المشهد دون إجبار'},
+    {en:'Manages sight movement calmly',ar:'التعامل مع حركة المشهد بهدوء'},
+    {en:'Adjusts the sight correctly for distance',ar:'ضبط المشهد حسب المسافة'},
+    {en:'Reads and allows for wind',ar:'قراءة الرياح والتعديل'},
+    {en:'Does not snap or freeze on the gold',ar:'لا يتسرع ولا يتجمد على المركز'}]),
+  domain('sh.rel','D. Release & follow-through','د. الإطلاق والمتابعة',[
+    {en:'Clean, surprise release',ar:'إطلاق نظيف غير متوقع'},
+    {en:'No collapse or drop at release',ar:'لا انهيار أو هبوط عند الإطلاق'},
+    {en:'Holds the follow-through',ar:'الحفاظ على المتابعة'},
+    {en:'Consistent timing of the shot',ar:'ثبات توقيت الرمية'},
+    {en:'Recovers and resets between arrows',ar:'الاستعداد بين السهام'}]),
+  domain('sh.comp','E. Competing — routine & pressure','هـ. المنافسة — الروتين والضغط',[
+    {en:'Has a shot routine and keeps to it',ar:'روتين رمية ثابت'},
+    {en:'Lets down a bad shot instead of forcing it',ar:'إنزال الرمية السيئة بدل إجبارها'},
+    {en:'Recovers after a poor arrow',ar:'التعافي بعد سهم ضعيف'},
+    {en:'Shoots to time without rushing',ar:'الالتزام بالوقت دون تسرع'},
+    {en:'Handles matchplay and shoot-offs',ar:'التعامل مع المباريات والفواصل'},
+    {en:'Works with the coach between ends',ar:'التفاعل مع المدرب بين الرميات'}]),
+  domain('sh.phys','F. Physical & equipment management','و. البدني وإدارة المعدات',[
+    {en:'Holds quality across 72 arrows',ar:'الحفاظ على الجودة عبر ٧٢ سهما'},
+    {en:'Shoulder and draw arm condition',ar:'حالة الكتف وذراع السحب'},
+    {en:'Trunk and core endurance seated',ar:'تحمل الجذع أثناء الجلوس'},
+    {en:'Tolerates heat and a long shooting day',ar:'تحمل الحرارة ويوم الرماية الطويل'},
+    {en:'Sets up and packs own equipment',ar:'تجهيز وترتيب معداته'},
+    {en:'Spots and fixes an equipment problem',ar:'اكتشاف ومعالجة مشكلة المعدات'}]),
+  {t:'chart'},
+  GR('sh.meas','Score measures — write the actual number','قياسات النتائج — سجل الرقم',
+    [{en:'Measure',ar:'القياس',kind:'label',w:'26%'},{en:'Method / distance',ar:'الطريقة والمسافة',kind:'text'},
+     {en:'Start',ar:'البداية',kind:'text',w:'11%'},{en:'Mid',ar:'المنتصف',kind:'text',w:'11%'},
+     {en:'End',ar:'النهاية',kind:'text',w:'11%'}],
+    [{en:'72-arrow ranking round (of 720)',ar:'جولة ٧٢ سهما (من ٧٢٠)'},
+     {en:'Average arrow score',ar:'متوسط السهم'},
+     {en:'Best 6-arrow end',ar:'أفضل رمية ٦ سهام'},
+     {en:'10s + X count in 72 arrows',ar:'عدد العشرات في ٧٢ سهما'},
+     {en:'Group size at distance (cm)',ar:'حجم التجميع (سم)'},
+     {en:'18 m indoor round (of 600)',ar:'جولة ١٨ م داخلي (من ٦٠٠)'},
+     {en:'Arrows shot per week',ar:'عدد السهام أسبوعيا'},
+     {en:'Draw weight held (lbs)',ar:'قوة السحب المستخدمة (رطل)'}],
+    'Same distance, same face, same conditions each time — otherwise the trend means nothing.'),
+  {t:'fields',en:'The archer\u2019s own view',ar:'رأي الرامي نفسه',items:[
+    F('pv.strength','What is the strongest part of your shot?','ما أقوى جزء في رميتك؟',6),
+    F('pv.weak','What goes wrong first when you are tired?','ما الذي يختل أولا عند التعب؟',6),
+    F('pv.goal','What do you want to achieve this year?','ما الذي تريد تحقيقه هذا العام؟',12)]},
+  GR('sh.by','Assessor','المقيّم',
+    [{en:'Point',ar:'الجولة',kind:'label',w:'20%'},{en:'Date',ar:'التاريخ',kind:'text',w:'18%'},
+     {en:'Assessed by',ar:'المقيّم',kind:'text'},{en:'Role / qualification',ar:'الصفة والمؤهل',kind:'text'}],
+    [{en:'Start of year',ar:'بداية العام'},{en:'Mid year',ar:'منتصف العام'},{en:'End of year',ar:'نهاية العام'}])
+]),
+
+/* ================================================= 6 TRAINING PLAN */
+S('Training plan','الخطة التدريبية','var(--teal)',[
+  {t:'note',en:'Built backwards from the competition calendar. Arrow volume is the load that matters — count it.',
+        ar:'تبنى من تقويم المنافسات — عدد السهام هو الحمل الحقيقي فاحسبه'},
+  GR('tp.goals','Three goals for the year','ثلاثة أهداف للعام',
+    [{en:'#',ar:'#',kind:'label',w:'6%'},{en:'Goal — what will be different by December',ar:'الهدف — ما الذي سيتغير بنهاية العام',kind:'text'},
+     {en:'Baseline now',ar:'المستوى الحالي',kind:'text',w:'15%'},{en:'Target',ar:'المستهدف',kind:'text',w:'15%'},
+     {en:'Met',ar:'تحقق',kind:'check',w:'7%'}],
+    [{en:'1',ar:'١'},{en:'2',ar:'٢'},{en:'3',ar:'٣'}]),
+  GR('tp.macro','Year structure','هيكل العام',
+    [{en:'Month',ar:'الشهر',kind:'label',w:'9%'},{en:'Phase',ar:'المرحلة',kind:'text',w:'12%'},
+     {en:'Main focus',ar:'التركيز الرئيسي',kind:'text'},{en:'Sess/wk',ar:'حصص',kind:'text',w:'8%'},
+     {en:'Arrows/wk',ar:'سهام/أسبوع',kind:'text',w:'9%'},{en:'Key competition',ar:'البطولة الرئيسية',kind:'text'}],
+    MONTHS.map(m=>({en:m[0],ar:m[1]}))),
+  GR('tp.week','Typical training week','الأسبوع التدريبي النموذجي',
+    [{en:'Session type',ar:'نوع الحصة',kind:'label',w:'24%'},{en:'Per week',ar:'أسبوعيا',kind:'text',w:'11%'},
+     {en:'Arrows or minutes',ar:'السهام أو الدقائق',kind:'text',w:'13%'},
+     {en:'Focus and adaptation',ar:'التركيز والتكييف',kind:'text'}],
+    [{en:'Blank bale / form work',ar:'رماية قريبة لضبط الشكل'},{en:'Distance shooting',ar:'الرماية بالمسافة'},
+     {en:'Scoring rounds',ar:'جولات تسجيل'},{en:'Matchplay practice',ar:'تدريب المباريات'},
+     {en:'Strength & conditioning',ar:'القوة واللياقة'},{en:'Shoulder care & mobility',ar:'العناية بالكتف والمرونة'},
+     {en:'Mental routine work',ar:'العمل على الروتين الذهني'},{en:'Equipment & tuning',ar:'المعدات والضبط'}]),
+  GR('tp.cal','Plan around these','خطط حول هذه العوامل',
+    [{en:'Factor',ar:'العامل',kind:'label',w:'26%'},{en:'Dates this year',ar:'التواريخ',kind:'text',w:'22%'},
+     {en:'How the plan changes',ar:'كيف تتغير الخطة',kind:'text'}],
+    [{en:'National championships',ar:'البطولة الوطنية'},{en:'International / World Archery events',ar:'البطولات الدولية'},
+     {en:'Classification opportunity',ar:'فرصة التصنيف'},{en:'Indoor season',ar:'الموسم الداخلي'},
+     {en:'Summer heat — outdoor limits',ar:'حر الصيف وقيود الرماية الخارجية'},
+     {en:'Ramadan — timing & load',ar:'رمضان — التوقيت والحمل'},{en:'Eid breaks',ar:'إجازات العيد'},
+     {en:'Work or study commitments',ar:'ارتباطات العمل أو الدراسة'},
+     {en:'Medical — surgery, procedures',ar:'إجراءات طبية'},
+     {en:'Equipment change or re-tune',ar:'تغيير المعدات أو إعادة الضبط'}],
+    'In this climate the outdoor season is the constraint. Plan indoor blocks for the hottest months.'),
+  CH('Adaptations needed every session','التكييفات المطلوبة في كل حصة',[
+    ['ad.strap','Strapping applied before shooting','تركيب الأحزمة قبل الرماية'],
+    ['ad.chair','Chair positioned and secured','تثبيت الكرسي في موضعه'],
+    ['ad.assist','Assistant to nock or retrieve','مساعد للتركيب أو الجمع'],
+    ['ad.spot','Spotter present','وجود مراقب'],
+    ['ad.shade','Shade and cooling at the line','ظل وتبريد عند الخط'],
+    ['ad.rest','Extra rest between ends','راحة إضافية بين الرميات'],
+    ['ad.volume','Reduced arrow volume','تقليل عدد السهام'],
+    ['ad.weight','Lower draw weight for volume work','قوة سحب أقل للتدريب الكمي'],
+    ['ad.access','Accessible route to the line and targets','مسار مهيأ للخط والأهداف'],
+    ['ad.transfer','Transfer assistance','مساعدة في الانتقال'],
+    ['ad.shoulder','Shoulder load managed','إدارة حمل الكتف'],
+    ['ad.signal','Signals relayed by a named person','نقل الإشارات بشخص محدد']]),
+  TA('tp.setup','What a stand-in coach must set up before this archer arrives',
+     'ما يجب تجهيزه قبل وصول الرامي — لمدرب بديل'),
+  {t:'fields',en:'Placement',ar:'التوزيع',items:[
+    F('tp.group','Training group','مجموعة التدريب',4),
+    F('tp.lane','Usual lane or bay','الممر المعتاد',4),
+    F('tp.support','Named assistant or agent','المساعد المخصص',4)]},
+  GR('tp.review','Review points','مواعيد المراجعة',
+    [{en:'Review',ar:'المراجعة',kind:'label',w:'20%'},{en:'Due',ar:'التاريخ',kind:'text',w:'14%'},
+     {en:'Done',ar:'تم',kind:'check',w:'8%'},{en:'Change made to the plan',ar:'التعديل على الخطة',kind:'text'}],
+    [{en:'End of quarter 1',ar:'نهاية الربع الأول'},{en:'Mid year',ar:'منتصف العام'},
+     {en:'End of quarter 3',ar:'نهاية الربع الثالث'},{en:'End of year',ar:'نهاية العام'}]),
+  {t:'files',group:'plan',en:'Training plans & resources',ar:'الخطط التدريبية والمرفقات',
+   hint:'Upload session plans, shot-cycle notes, tuning charts, physio programmes, video analysis.',
+   cats:null}
+]),
+
+/* ================================================== 7 MONTHLY LOG */
+S('Monthly log','السجل الشهري','var(--green)',[{t:'monthly'}]),
+
+/* ========================================= 8 COMPETITION & PATHWAY */
+S('Competition & pathway','المنافسات والمسار','var(--violet)',[
+  {t:'note',en:'Every archer progresses on every strand. Competition level is one of five, not the whole picture.',
+        ar:'كل رام يتقدم في جميع المسارات — مستوى المنافسة واحد من خمسة'},
+  GR('cp.log','Competition record','سجل المنافسات',
+    [{en:'Date',ar:'التاريخ',kind:'text',w:'11%'},{en:'Event',ar:'البطولة',kind:'text'},
+     {en:'Level',ar:'المستوى',kind:'text',w:'12%'},{en:'Category',ar:'الفئة',kind:'text',w:'10%'},
+     {en:'Ranking score',ar:'نتيجة الترتيب',kind:'text',w:'10%'},
+     {en:'Final place',ar:'المركز',kind:'text',w:'9%'},{en:'Note',ar:'ملاحظة',kind:'text'}],
+    [null,null,null,null,null,null,null,null,null,null]),
+  GR('cp.pb','Personal bests','الأرقام الشخصية',
+    [{en:'Round',ar:'الجولة',kind:'label',w:'26%'},{en:'Score',ar:'النتيجة',kind:'text',w:'14%'},
+     {en:'Date',ar:'التاريخ',kind:'text',w:'16%'},{en:'Where',ar:'المكان',kind:'text'}],
+    [{en:'70 m / 72 arrows',ar:'٧٠ م / ٧٢ سهما'},{en:'50 m / 72 arrows',ar:'٥٠ م / ٧٢ سهما'},
+     {en:'30 m / 72 arrows',ar:'٣٠ م / ٧٢ سهما'},{en:'18 m indoor / 60 arrows',ar:'١٨ م داخلي / ٦٠ سهما'},
+     {en:'Other round',ar:'جولة أخرى'}]),
+  ...[['pw.train','A. Training commitment','أ. الالتزام بالتدريب',[
+        ['Shoots when able, no fixed routine','يرمي عند الإمكان دون روتين ثابت'],
+        ['Attends a regular weekly session','يحضر حصة أسبوعية منتظمة'],
+        ['Trains to a written weekly plan','يتدرب وفق خطة أسبوعية مكتوبة'],
+        ['Logs arrow volume and scores','يسجل عدد السهام والنتائج'],
+        ['Manages own load, recovery and equipment','يدير حمله واستشفاءه ومعداته']]],
+      ['pw.shot','B. Shot execution','ب. تنفيذ الرمية',[
+        ['Shoots safely with support','يرمي بأمان بمساعدة'],
+        ['Repeats the shot with prompts','يكرر الرمية بتلميح'],
+        ['Repeats the shot independently','يكرر الرمية باستقلالية'],
+        ['Holds the shot under fatigue','يحافظ على الرمية عند التعب'],
+        ['Holds the shot under competition pressure','يحافظ عليها تحت ضغط المنافسة']]],
+      ['pw.level','C. Competition level','ج. مستوى المنافسة',[
+        ['Club scoring rounds','جولات تسجيل داخل النادي'],
+        ['Club or emirate tournament','بطولة النادي أو الإمارة'],
+        ['National ranking event','بطولة تصنيف وطنية'],
+        ['National championships or team','البطولة الوطنية أو المنتخب'],
+        ['International / World Archery event','بطولة دولية معتمدة']]],
+      ['pw.indep','D. Independence & travel','د. الاستقلالية والسفر',[
+        ['Needs full support to attend','يحتاج دعما كاملا للحضور'],
+        ['Sets up with reminders','يجهز بتذكير'],
+        ['Manages own kit, chair and routine','يدير معداته وكرسيه وروتينه'],
+        ['Travels domestically with the squad','يسافر محليا مع الفريق'],
+        ['Travels internationally and manages own needs','يسافر دوليا ويدير احتياجاته']]],
+      ['pw.role','E. Role in the club','هـ. الدور في النادي',[
+        ['Takes part in own sessions','يشارك في حصصه'],
+        ['Helps set up and pack away','يساعد في التجهيز والترتيب'],
+        ['Shoots with newer archers','يرمي مع الرماة الجدد'],
+        ['Leads a warm-up or drill','يقود الإحماء أو تمرينا'],
+        ['Coaches, judges or represents archers','يدرب أو يحكم أو يمثل الرماة']]]
+     ].map(([k,en,ar,lv])=>GR(k,en,ar,
+        [{en:'Lv',ar:'المستوى',kind:'label',w:'7%'},{en:'What it looks like',ar:'الوصف',kind:'label'},
+         {en:'Date achieved',ar:'تاريخ التحقق',kind:'text',w:'17%'},{en:'Verified by',ar:'اعتمدها',kind:'text',w:'20%'}],
+        lv.map((d,i)=>({en:(i+1)+'  '+d[0],ar:d[1]})))),
+  CH('Where this is heading — review once a year','إلى أين يتجه هذا المسار — يراجع سنويا',[
+    ['dst.club','Club recreational shooting','رماية ترفيهية في النادي'],
+    ['dst.nat','National ranking circuit','دوري التصنيف الوطني'],
+    ['dst.team','National team selection','الانضمام للمنتخب'],
+    ['dst.intl','International World Archery events','البطولات الدولية'],
+    ['dst.para','Paralympic qualification pathway','مسار التأهل البارالمبي'],
+    ['dst.coach','Coaching or judging','التدريب أو التحكيم'],
+    ['dst.health','Health, fitness and social participation','الصحة واللياقة والمشاركة'],
+    ['dst.none','Not decided yet','لم يتحدد بعد']]),
+  {t:'fields',en:'Ambitions',ar:'الطموحات',items:[
+    F('cp.want','What the archer says they want','ما يريده الرامي',6),
+    F('cp.coach','The coach\u2019s honest view','رأي المدرب الصريح',6),
+    F('cp.reviewed','Reviewed on','تاريخ المراجعة',4,'date')]},
+  {t:'fields',en:'Leaving the club',ar:'مغادرة النادي',items:[
+    F('x.date','Date left','تاريخ المغادرة',4,'date'),
+    F('x.reason','Reason','السبب',4),
+    F('x.to','Moving to','الجهة التالية',4),
+    F('x.summary','Summary for the next coach: what works, what to avoid, class, devices and equipment notes',
+      'ملخص للمدرب التالي: ما ينجح وما يتجنب وملاحظات الفئة والأجهزة والمعدات',12),
+    F('x.copy','Copy given to the archer on','سلمت نسخة للرامي بتاريخ',6,'date'),
+    F('x.deleted','Confidential record deleted / archived on','حذف أو أرشفة الملف السري',6,'date')]}
+])
+];
+
+/* ---------------- monthly log schema ---------------- */
+const LOG_FIELDS = m => [
+  {t:'fields',en:'Attendance & volume',ar:'الحضور والحجم',items:[
+    F(`log.${m}.plan`,'Sessions planned','الحصص المخططة',3),
+    F(`log.${m}.att`,'Attended','الحضور',3),
+    F(`log.${m}.pct`,'Attendance %','نسبة الحضور',3),
+    F(`log.${m}.arrows`,'Arrows shot this month','السهام المرماة',3),
+    F(`log.${m}.absent`,'Main reason for absence','سبب الغياب',12)]},
+  GR(`log.${m}.meas`,'Tracked measures','القياسات المتابعة',
+    [{en:'Measure',ar:'القياس',kind:'text'},{en:'Target',ar:'المستهدف',kind:'text',w:'14%'},
+     {en:'This month',ar:'هذا الشهر',kind:'text',w:'14%'},{en:'Up / same / down',ar:'الاتجاه',kind:'text',w:'22%'}],
+    [null,null,null,null,null],
+    'Same distance and face every month, or the trend means nothing.'),
+  GR(`log.${m}.goals`,'Goal progress','تقدم الأهداف',
+    [{en:'Goal',ar:'الهدف',kind:'label',w:'12%'},{en:'Behind',ar:'متأخر',kind:'check',w:'9%'},
+     {en:'On track',ar:'في المسار',kind:'check',w:'9%'},{en:'Met',ar:'تحقق',kind:'check',w:'9%'},
+     {en:'Note',ar:'ملاحظة',kind:'text'}],
+    [{en:'Goal 1',ar:'الهدف ١'},{en:'Goal 2',ar:'الهدف ٢'},{en:'Goal 3',ar:'الهدف ٣'}]),
+  {t:'fields',en:'Competition this month',ar:'منافسات هذا الشهر',items:[
+    F(`log.${m}.events`,'Events entered','البطولات المشارك بها',6),
+    F(`log.${m}.best`,'Best scoring round','أفضل جولة تسجيل',3),
+    F(`log.${m}.place`,'Best placing','أفضل مركز',3)]},
+  {t:'fields',en:'This month',ar:'هذا الشهر',items:[
+    F(`log.${m}.improved`,'What improved','ما الذي تحسن',6),
+    F(`log.${m}.stuck`,'What is stuck — and your next idea','ما المتعثر وما الفكرة البديلة',6),
+    F(`log.${m}.incident`,'Injury, illness, medication or class changes','إصابة أو مرض أو تغيير دوائي أو تغيير الفئة',8),
+    F(`log.${m}.cardupd`,'Field-of-play card needs updating?','هل تحتاج بطاقة الميدان تحديثا؟',4),
+    F(`log.${m}.equip`,'Equipment changes — tuning, string, devices','تغييرات المعدات — الضبط والوتر والأجهزة',8),
+    F(`log.${m}.next`,'ONE focus for next month','تركيز واحد للشهر القادم',4),
+    F(`log.${m}.by`,'Completed by','عبأها',6),
+    F(`log.${m}.date`,'Date completed','تاريخ التعبئة',6,'date')]}
+];
+
+/* ======================================================================= */
+const $  = s => document.querySelector(s);
+const el = (t,c,h) => { const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; };
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bi = (en,ar) => `<span class="en">${esc(en)}</span><span class="ar" dir="rtl">${esc(ar)}</span>`;
+const uid = () => 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let ROSTER = [], CUR = null, REC = null, TAB = 0, LOGM = 0, SAVET = null;
+
+/* ---------------- storage ---------------- */
+async function sGet(k){ try{ const r=await window.storage.get(k,false); return r?JSON.parse(r.value):null; }catch(e){ return null; } }
+async function sSet(k,v){ try{ await window.storage.set(k,JSON.stringify(v),false); return true; }catch(e){ status('save failed — take a backup',true); return false; } }
+async function sDel(k){ try{ await window.storage.delete(k,false); }catch(e){} }
+
+function status(t,bad){ const n=$('#saveSt'); n.textContent=t; n.className='st'+(bad?'':' on');
+  clearTimeout(status._t); status._t=setTimeout(()=>{n.textContent='ready';n.className='st';},2200); }
+
+function queueSave(){ clearTimeout(SAVET); SAVET=setTimeout(saveNow,600); }
+async function saveNow(){
+  if(!CUR) return;
+  await sSet('ath:'+CUR, REC);
+  const r = ROSTER.find(a=>a.id===CUR);
+  if(r){ r.name=REC.values['id.name']||'Unnamed'; r.fileNo=REC.values['id.fileno']||'';
+         r.summary=summarise(REC); await sSet('roster',ROSTER); }
+  status('saved');
+  renderRoster();
+}
+
+/* ---------------- derived flags ---------------- */
+function dleft(d){
+  if(!d) return null;
+  const x=new Date(d);
+  if(isNaN(x)) return null;
+  return Math.round((x-new Date())/86400000);
+}
+
+const DRAW_LIMIT = {W1:45, COMPOUND:60};
+
+function summarise(rec){
+  const v=rec.values||{};
+  const logged=MKEY.filter(m=>v[`log.${m}.date`]||v[`log.${m}.att`]).length;
+  /* an assistive device is a problem when it is used but not on the classification card */
+  const rows=['0','1','2','3','4','5','6','7','8','9'];
+  const undeclared=rows.filter(i=>v[`dev.list.${i}.1`] && !v[`dev.list.${i}.3`]).length;
+  const draw=parseFloat(String(v['eq.draw']||'').replace(/[^\d.]/g,''));
+  const cls=(v['cls.class']||'').trim();
+  const bow=(v['eq.bowtype']||'').trim();
+  let drawOver='';
+  if(!isNaN(draw)){
+    if(/^w1/i.test(cls) && draw>DRAW_LIMIT.W1) drawOver=`W1 limit ${DRAW_LIMIT.W1} lbs`;
+    else if(/comp/i.test(bow) && draw>DRAW_LIMIT.COMPOUND) drawOver=`compound limit ${DRAW_LIMIT.COMPOUND} lbs`;
+  }
+  return {
+    cleared:!!v['clr.date'], clearExp:v['clr.expires']||'',
+    consent:!!v['k.part']&&!!v['k.emer'],
+    cls, bow,
+    clsStatus:(v['cls.status']||'').trim(),
+    clsReview:v['cls.review']||'',
+    card:!!v['cls.card'],
+    undeclared, draw, drawOver,
+    inspect:!!v['ec.date'],
+    lic:v['lic.until']||'', pass:v['id.passexp']||'',
+    tue:!!v['ad.tue'], tueExp:v['tue.expires']||'',
+    baseline:Object.keys(v).some(k=>/^sh\..+\.\d+\.1$/.test(k)&&v[k]),
+    fop:v['fc.updated']||'',
+    logged,
+    docs:['passport','eid','medical','classcert','licence'].filter(d=>v['doc.'+d]).length,
+    age:(()=>{const a=ageFrom(v['id.dob']); return (a&&a!=='future')?a.y:null;})()
+  };
+}
+
+function flagsFor(a){
+  const s=a.summary||{}, out=[];
+
+  if(!s.cleared) out.push(['hard','No medical clearance','لا توجد موافقة طبية']);
+  else { const d=dleft(s.clearExp); if(d!==null&&d<0) out.push(['hard','Medical clearance expired','انتهت الموافقة الطبية']); }
+
+  if(!s.consent) out.push(['hard','Consent incomplete','الموافقات غير مكتملة']);
+
+  if(!s.cls) out.push(['hard','No sport class','لا توجد فئة رياضية']);
+  else {
+    const d=dleft(s.clsReview), st=s.clsStatus.toUpperCase();
+    if(d!==null&&d<0) out.push(['hard','Class review date has passed','انتهى تاريخ مراجعة الفئة']);
+    else if(d!==null&&d<90) out.push(['soft',`Class review due in ${d} days`,'مراجعة الفئة قريبا']);
+    else if(st&&!st.startsWith('C')) out.push(['soft','Sport class not confirmed','الفئة غير مؤكدة']);
+    if(!s.card) out.push(['soft','No classification card reference recorded','لم تسجل بطاقة التصنيف']);
+  }
+
+  /* the two checks that lose competitions */
+  if(s.undeclared)
+    out.push(['hard',`${s.undeclared} assistive device${s.undeclared>1?'s':''} used but not on the classification card`,
+              'أجهزة مساعدة مستخدمة وغير مدرجة في بطاقة التصنيف']);
+  if(s.drawOver)
+    out.push(['hard',`Draw weight ${s.draw} lbs is above the ${s.drawOver} — verify`,
+              'قوة السحب أعلى من حد الفئة — تحقق']);
+  if(!s.inspect) out.push(['soft','No equipment inspection recorded','لم يسجل فحص المعدات']);
+
+  const lic=dleft(s.lic);
+  if(!s.lic) out.push(['soft','No federation licence expiry recorded','لا يوجد تاريخ انتهاء الترخيص']);
+  else if(lic<0) out.push(['hard','Federation licence expired','انتهى الترخيص الاتحادي']);
+  else if(lic<45) out.push(['soft',`Licence expires in ${lic} days`,'الترخيص ينتهي قريبا']);
+
+  const ps=dleft(s.pass);
+  if(ps!==null&&ps<0) out.push(['soft','Passport expired','انتهى جواز السفر']);
+  else if(ps!==null&&ps<180) out.push(['soft','Passport expires within 6 months','الجواز ينتهي خلال ٦ أشهر']);
+
+  if(s.tue){
+    const t=dleft(s.tueExp);
+    if(t===null) out.push(['soft','TUE has no expiry recorded','الإعفاء بلا تاريخ انتهاء']);
+    else if(t<0) out.push(['hard','TUE expired','انتهى الإعفاء العلاجي']);
+    else if(t<60) out.push(['soft',`TUE expires in ${t} days`,'الإعفاء ينتهي قريبا']);
+  }
+
+  if((s.docs||0)<5) out.push(['soft',`Documents missing (${s.docs||0} of 5)`,'مستندات ناقصة']);
+  if(!s.baseline) out.push(['soft','No baseline assessment','لا يوجد تقييم مبدئي']);
+  if(!s.fop) out.push(['soft','Field-of-play card never dated','بطاقة الميدان بلا تاريخ']);
+  else { const d=new Date(s.fop); if(!isNaN(d)&&(Date.now()-d)/86400000>182)
+         out.push(['soft','Field-of-play card over 6 months old','بطاقة الميدان قديمة']); }
+  if((s.logged||0)===0) out.push(['soft','No monthly log yet','لا يوجد سجل شهري']);
+  return out;
+}
+
+/* ---------------- roster ---------------- */
+function renderRoster(){
+  const q=($('#search').value||'').toLowerCase();
+  const list=ROSTER.filter(a=>!q||(a.name||'').toLowerCase().includes(q)||(a.fileNo||'').toLowerCase().includes(q));
+  $('#cnt').textContent = ROSTER.length?`· ${ROSTER.length}`:'';
+  const box=$('#roster'); box.innerHTML='';
+  if(!ROSTER.length){ box.appendChild(el('div','empty','<p style="font-size:12px">No archers yet.<br>Add the first one.</p>')); return; }
+  list.forEach(a=>{
+    const f=flagsFor(a), hard=f.some(x=>x[0]==='hard');
+    const b=el('button','rcard');
+    b.setAttribute('aria-current', a.id===CUR?'true':'false');
+    b.innerHTML=`<span class="rav">${a.photo?`<img src="${a.photo}" alt="">`:esc((a.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>
+      <span class="rmeta"><span class="rname">${esc(a.name||'Unnamed')}</span>
+      <span class="rsub">${f.length?`<span class="dot" style="background:${hard?'var(--alert)':'var(--amber)'}"></span>`:''}
+      ${(a.summary&&a.summary.cls)?esc(a.summary.cls):'no class'}${(a.summary&&a.summary.bow)?' · '+esc(a.summary.bow.toLowerCase()):''} · ${(a.summary&&a.summary.logged)||0}/12</span></span>`;
+    b.onclick=()=>openAthlete(a.id);
+    box.appendChild(b);
+  });
+}
+
+/* ---------------- render: dashboard ---------------- */
+function renderDash(){
+  CUR=null; renderRoster();
+  const m=$('#main'); m.innerHTML='';
+  const wrap=el('div','pad');
+  const need=ROSTER.filter(a=>flagsFor(a).some(f=>f[0]==='hard'));
+  const logs=ROSTER.reduce((s,a)=>s+((a.summary&&a.summary.logged)||0),0);
+  wrap.appendChild(el('div','', `<div class="eyebrow">Club overview</div>
+    <h1 style="font-family:var(--disp);font-size:26px;margin:4px 0 18px;letter-spacing:-.01em">
+    Who needs attention <span class="ar" dir="rtl" style="font-family:var(--body);font-size:19px;color:var(--teal)">من يحتاج متابعة</span></h1>`));
+  const stats=el('div','stats');
+  [[ROSTER.length,'Archers','الرماة',0],
+   [need.length,'Cannot compete yet','لا يمكنهم المنافسة',1],
+   [ROSTER.filter(a=>a.summary&&a.summary.clsStatus&&a.summary.clsStatus.toUpperCase().startsWith('C')).length,
+    'Class confirmed','فئة مؤكدة',0],
+   [logs,'Monthly logs done','سجلات شهرية',0]
+  ].forEach(([n,en,ar,w])=>{
+    stats.appendChild(el('div','stat'+(w&&n?' warn':''),`<b>${n}</b><div class="k">${esc(en)}</div><div class="ar" dir="rtl">${esc(ar)}</div>`));
+  });
+  wrap.appendChild(stats);
+
+  const all=[]; ROSTER.forEach(a=>flagsFor(a).forEach(f=>all.push([a,f])));
+  const fl=el('div','flags');
+  if(!all.length){
+    fl.appendChild(el('div','empty',`<h2>Everything is up to date</h2><p style="font-size:12.5px">No expired classes or licences, no undeclared devices.</p>`));
+  } else {
+    all.sort((x,y)=>(x[1][0]==='hard'?-1:1)-(y[1][0]==='hard'?-1:1));
+    all.forEach(([a,[sev,en,ar]])=>{
+      const r=el('div','flag',`<span class="tag${sev==='soft'?' soft':''}">${sev==='hard'?'blocked':'due'}</span>
+        <span><span class="nm">${esc(a.name||'Unnamed')}</span>
+        <span class="ds"> — ${bi(en,ar)}</span></span>`);
+      r.onclick=()=>openAthlete(a.id); fl.appendChild(r);
+    });
+  }
+  wrap.appendChild(fl);
+  m.appendChild(wrap);
+}
+
+/* ---------------- render: athlete ---------------- */
+async function openAthlete(id){
+  CUR=id; REC = await sGet('ath:'+id) || {values:{},photo:''};
+  REC.values = REC.values||{}; TAB=0; renderRoster(); renderAthlete();
+  $('#main').scrollTo?.(0,0); window.scrollTo(0,0);
+}
+
+function renderAthlete(){
+  const m=$('#main'); m.innerHTML='';
+  const v=REC.values;
+
+  /* header */
+  const h=el('div','ahead');
+  const row=el('div','arow');
+  const ph=el('button','photo');
+  ph.innerHTML = REC.photo?`<img src="${REC.photo}" alt="Archer photo">`
+    :`<span>PHOTO<br><span dir="rtl">صورة</span></span>`;
+  ph.title='Add or replace photo';
+  ph.onclick=()=>{ $('#photoIn').click(); };
+  row.appendChild(ph);
+
+  const nm=el('div','aname');
+  nm.innerHTML=`<input id="nmIn" placeholder="Archer name / اسم الرامي" value="${esc(v['id.name']||'')}">
+    <div class="amini">
+      <input id="fnIn" placeholder="File no." value="${esc(v['id.fileno']||'')}">
+      <input id="sqIn" placeholder="Group" value="${esc(v['fc.squad']||'')}">
+      <input id="seIn" placeholder="Season" value="${esc(v['id.season']||'')}">
+    </div>`;
+  row.appendChild(nm);
+  row.appendChild(classChip(v));
+  h.appendChild(row);
+
+  /* sport class — the defining fact about a para player */
+  function classChip(v){
+    const c=el('div','chip');
+    const cl=(v['cls.class']||'').trim();
+    const bow=(v['eq.bowtype']||'').trim();
+    const st=(v['cls.status']||'').trim();
+    const d=dleft(v['cls.review']);
+    let badge='not classified', cls='bad';
+    if(cl){
+      if(d!==null&&d<0){ badge='review overdue'; cls='bad'; }
+      else if(d!==null&&d<90){ badge=`review in ${d}d`; cls='due'; }
+      else if(st.toUpperCase().startsWith('C')){ badge='confirmed'; cls='ok'; }
+      else if(st){ badge=st.toLowerCase(); cls='due'; }
+      else { badge='status unknown'; cls='na'; }
+    }
+    const rows=['0','1','2','3','4','5','6','7','8','9'];
+    const undeclared=rows.filter(i=>v[`dev.list.${i}.1`] && !v[`dev.list.${i}.3`]).length;
+    c.innerHTML=`<div class="lab">Sport class</div>
+      <div class="val${cl?'':' none'}">${cl?esc(cl):'—'}</div>
+      ${bow?`<div class="grp">${esc(bow.toLowerCase())}</div>`:''}
+      <span class="st ${cls}">${badge}</span>
+      ${undeclared?`<span class="st bad" style="margin-top:4px">${undeclared} device${undeclared>1?'s':''} undeclared</span>`:''}`;
+    return c;
+  }
+
+  /* SIGNATURE — season strip */
+  const done = MKEY.map(k=>{
+    const a=parseFloat(v[`log.${k}.att`]), p=parseFloat(v[`log.${k}.plan`]);
+    const filled = !!(v[`log.${k}.date`]||v[`log.${k}.att`]);
+    let pct = 0;
+    if(!isNaN(a)&&!isNaN(p)&&p>0) pct=Math.max(6,Math.min(100,a/p*100));
+    else if(filled) pct=40;
+    return {filled,pct};
+  });
+  const strip=el('div','strip');
+  strip.innerHTML=`<div class="striplab"><span class="eyebrow">Year · Jan → Dec</span>
+    <span class="eyebrow">${done.filter(d=>d.filled).length} of 12 logged</span></div>`;
+  const sr=el('div','striprow');
+  MONTHS.forEach((mo,i)=>{
+    const c=el('button','mcell'+(done[i].filled?' done':' empty')+(i===LOGM?' now':''));
+    c.innerHTML=`<span class="mfill" style="height:${done[i].pct}%"></span><b>${mo[0]}</b>`;
+    c.title=`${mo[0]} — open monthly log`;
+    c.onclick=()=>{ LOGM=i; TAB=4; renderAthlete(); };
+    sr.appendChild(c);
+  });
+  strip.appendChild(sr); h.appendChild(strip);
+  m.appendChild(h);
+
+  /* tabs */
+  const tabs=el('div','tabs');
+  SECTIONS.forEach((s,i)=>{
+    const t=el('button','tab',`<span class="en">${esc(s.en)}</span><span class="ar" dir="rtl">${esc(s.ar)}</span>`);
+    t.setAttribute('aria-selected', i===TAB?'true':'false');
+    t.style.setProperty('--c',s.c);
+    t.onclick=()=>{ TAB=i; renderAthlete(); };
+    tabs.appendChild(t);
+  });
+  m.appendChild(tabs);
+
+  /* body */
+  const body=el('div','pad');
+  const sec=SECTIONS[TAB];
+  const blocks = sec.blocks.some(b=>b.t==='monthly') ? monthlyBlocks() : sec.blocks;
+  blocks.forEach(b=>body.appendChild(renderBlock(b,sec.c)));
+
+  const del=el('div','noprint',''); del.style.marginTop='24px';
+  const db=el('button','btn danger','Delete this archer');
+  db.onclick=async()=>{ if(!confirm('Delete this archer and their whole file? This cannot be undone.')) return;
+    for(const f of (REC.files||[])) await sDel('att:'+f.id);
+    await sDel('ath:'+CUR); ROSTER=ROSTER.filter(a=>a.id!==CUR); await sSet('roster',ROSTER); renderDash(); };
+  del.appendChild(db); body.appendChild(del);
+  m.appendChild(body);
+
+  /* header bindings */
+  bindIn($('#nmIn'),'id.name'); bindIn($('#fnIn'),'id.fileno'); bindIn($('#sqIn'),'fc.squad');
+  bindIn($('#seIn'),'id.season');
+  syncAge();
+}
+
+function monthlyBlocks(){
+  const mo=MKEY[LOGM];
+  const picker={t:'monthpick'};
+  return [picker, ...LOG_FIELDS(mo)];
+}
+
+function bindIn(node,key){
+  if(!node) return;
+  node.addEventListener('input',()=>{ REC.values[key]=node.value; queueSave(); });
+}
+
+/* ---------------- block renderers ---------------- */
+function renderBlock(b,c){
+  if(b.t==='callout'){
+    const n=el('div','sec'); n.style.setProperty('--c','var(--alert)');
+    n.innerHTML=`<div class="secb" style="padding:11px 13px;font-size:12px;font-weight:600;
+      color:var(--alert);background:#FBEDEB;border-inline-start:4px solid var(--alert)">
+      ${bi(b.en,b.ar)}</div>`;
+    return n;
+  }
+  if(b.t==='note'){
+    const n=el('div','sec'); n.style.setProperty('--c',c);
+    n.innerHTML=`<div class="secb" style="padding:10px 13px;font-size:12px;color:var(--ink2);
+      border-inline-start:3px solid ${c}">${bi(b.en,b.ar)}</div>`;
+    return n;
+  }
+  if(b.t==='chart'){
+    const n=el('div','sec'); n.style.setProperty('--c',c);
+    n.appendChild(el('div','sech','<span class="en">Profile — mean score by domain</span>'
+      +'<span class="ar" dir="rtl">الملف البياني — متوسط كل مجال</span>'));
+    const bd=el('div','secb'); const host=el('div',''); host.id='chartHost';
+    host.appendChild(chartNode()); bd.appendChild(host); n.appendChild(bd);
+    return n;
+  }
+  if(b.t==='monthpick'){
+    const n=el('div','sec noprint'); n.style.setProperty('--c',c);
+    const bd=el('div','secb');
+    bd.innerHTML=`<div class="eyebrow" style="margin-bottom:7px">Month being updated</div>`;
+    const g=el('div',''); g.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
+    MONTHS.forEach((mo,i)=>{
+      const t=el('button','btn',`${mo[0]}`);
+      if(i===LOGM){ t.style.background=c; t.style.color='#fff'; t.style.borderColor=c; }
+      t.onclick=()=>{ LOGM=i; renderAthlete(); };
+      g.appendChild(t);
+    });
+    bd.appendChild(g); n.appendChild(bd); return n;
+  }
+
+  const n=el('div','sec'); n.style.setProperty('--c',c);
+  n.appendChild(el('div','sech',`<span class="en">${esc(b.en||'')}</span><span class="ar" dir="rtl">${esc(b.ar||'')}</span>`));
+  const bd=el('div','secb');
+  if(b.hint) bd.appendChild(el('div','hint',esc(b.hint)));
+
+  if(b.t==='fields'){
+    const g=el('div','fgrid');
+    b.items.forEach(f=>g.appendChild(fieldNode(f)));
+    bd.appendChild(g);
+  }
+  else if(b.t==='area'){
+    const d=el('div','f'); const ta=el('textarea'); ta.value=REC.values[b.k]||'';
+    ta.addEventListener('input',()=>{ REC.values[b.k]=ta.value; queueSave(); });
+    d.appendChild(ta); bd.appendChild(d);
+  }
+  else if(b.t==='checks'){
+    const g=el('div','checks');
+    if(b.wide) g.style.gridTemplateColumns='1fr';
+    b.items.forEach(([k,en,ar])=>{
+      const on=!!REC.values[k];
+      const l=el('label','chk'+(on?' on':'')+(b.wide?' wide':''));
+      l.innerHTML=`<input type="checkbox" ${on?'checked':''}>
+        <span><span class="en">${esc(en)}</span><span class="ar" dir="rtl">${esc(ar)}</span></span>`;
+      l.querySelector('input').onchange=e=>{
+        REC.values[k]=e.target.checked?1:0; l.classList.toggle('on',e.target.checked); queueSave(); };
+      g.appendChild(l);
+    });
+    bd.appendChild(g);
+  }
+  else if(b.t==='grid'){ bd.appendChild(gridNode(b,c)); }
+  else if(b.t==='files'){ bd.appendChild(filesNode(b,c)); }
+
+  n.appendChild(bd); return n;
+}
+
+/* ---------------- attachments ---------------- */
+const MAXBYTES = 3.4*1024*1024;
+const fmtSize = b => b>1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(b/1024))+' KB';
+const extOf = f => (f.mime||'').includes('pdf') ? 'PDF'
+                 : (f.mime||'').startsWith('image') ? 'IMG'
+                 : ((f.name||'').split('.').pop()||'FILE').slice(0,4).toUpperCase();
+
+function readFile(file, asImage){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onerror=()=>rej();
+    r.onload=()=>{
+      if(!asImage) return res(r.result);
+      const im=new Image();
+      im.onerror=()=>res(r.result);
+      im.onload=()=>{
+        const MAX=1500, sc=Math.min(1,MAX/Math.max(im.width,im.height));
+        if(sc===1 && file.size<900000) return res(r.result);
+        const cv=document.createElement('canvas');
+        cv.width=Math.round(im.width*sc); cv.height=Math.round(im.height*sc);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        res(cv.toDataURL('image/jpeg',.82));
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+async function attAdd(file, group, cat){
+  const isImg=(file.type||'').startsWith('image');
+  if(!isImg && file.size>MAXBYTES){
+    alert(`"${file.name}" is ${fmtSize(file.size)}. The limit is 3.4 MB per file.\nScan it at a lower quality, or split it, and try again.`);
+    return;
+  }
+  status('adding file…');
+  let data;
+  try{ data=await readFile(file,isImg); }
+  catch(e){ alert('That file could not be read. Try a different copy.'); return; }
+  if(data.length>4.8*1024*1024){
+    alert(`"${file.name}" is still too large after compression. Use a smaller scan.`); return;
+  }
+  const id=uid();
+  if(!await sSet('att:'+id,data)){ alert('The file could not be saved. Take a backup and try again.'); return; }
+  REC.files=REC.files||[];
+  REC.files.push({id,group,cat:cat||'',name:file.name,size:file.size,mime:file.type,
+                  added:new Date().toISOString().slice(0,10)});
+  if(cat) REC.values['doc.'+cat]=1;
+  await saveNow(); renderAthlete();
+  status('file attached');
+}
+
+async function attOpen(f){
+  const d=await sGet('att:'+f.id);
+  if(!d){ alert('That file is missing from storage. Restore from a backup.'); return; }
+  const [head,b64]=d.split(',');
+  const mime=(head.match(/:(.*?);/)||[,f.mime||'application/octet-stream'])[1];
+  const bin=atob(b64), arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  const u=URL.createObjectURL(new Blob([arr],{type:mime}));
+  const a=el('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.download=f.name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),8000);
+}
+
+async function attDel(f){
+  if(!confirm(`Remove "${f.name}" from this athlete's file?`)) return;
+  await sDel('att:'+f.id);
+  REC.files=(REC.files||[]).filter(x=>x.id!==f.id);
+  if(f.cat && !(REC.files||[]).some(x=>x.cat===f.cat)) REC.values['doc.'+f.cat]=0;
+  await saveNow(); renderAthlete(); status('file removed');
+}
+
+let PENDING=null;
+function filesNode(b,c){
+  const box=el('div','');
+  const list=el('div','docs');
+  const mine=(REC.files||[]).filter(f=>f.group===b.group);
+
+  if(b.cats){
+    b.cats.forEach(([cat,en,ar])=>{
+      const got=mine.filter(f=>f.cat===cat);
+      if(!got.length){
+        const d=el('div','doc miss');
+        d.innerHTML=`<span class="ic">—</span><span class="nm">
+          <span class="t1"><span class="en">${esc(en)}</span><span class="ar" dir="rtl">${esc(ar)}</span></span>
+          <span class="t2">not attached</span></span>`;
+        const act=el('div','act');
+        const up=el('button','mini go','Upload');
+        up.onclick=()=>{ PENDING={group:b.group,cat}; $('#docIn').click(); };
+        act.appendChild(up); d.appendChild(act); list.appendChild(d);
+      } else got.forEach(f=>list.appendChild(docRow(f,en,ar)));
+    });
+    const extra=mine.filter(f=>!f.cat);
+    extra.forEach(f=>list.appendChild(docRow(f,'Additional document','مستند إضافي')));
+  } else {
+    if(!mine.length){
+      const d=el('div','doc miss');
+      d.innerHTML=`<span class="ic">—</span><span class="nm"><span class="t1">Nothing uploaded yet</span>
+        <span class="t2">session plans, drill sheets, therapy programmes</span></span>`;
+      list.appendChild(d);
+    }
+    mine.forEach(f=>list.appendChild(docRow(f,'','')));
+  }
+  box.appendChild(list);
+
+  const bar=el('div','addbar noprint');
+  const add=el('button','btn','+ Upload from my computer');
+  add.onclick=()=>{ PENDING={group:b.group,cat:''}; $('#docIn').click(); };
+  bar.appendChild(add);
+  const used=mine.reduce((t,f)=>t+(f.size||0),0);
+  bar.appendChild(el('span','cap',`${mine.length} file${mine.length===1?'':'s'} · ${fmtSize(used||0)} · max 3.4 MB each`));
+  box.appendChild(bar);
+  return box;
+}
+
+function docRow(f,en,ar){
+  const d=el('div','doc');
+  d.innerHTML=`<span class="ic">${esc(extOf(f))}</span><span class="nm">
+    <span class="t1">${esc(f.name)}${en?`<span class="ar" dir="rtl">${esc(ar)}</span>`:''}</span>
+    <span class="t2">${en?esc(en)+' · ':''}${fmtSize(f.size||0)} · added ${esc(f.added||'')}</span></span>`;
+  const act=el('div','act noprint');
+  const o=el('button','mini','Open'); o.onclick=()=>attOpen(f);
+  const r=el('button','mini rm','Remove'); r.onclick=()=>attDel(f);
+  act.append(o,r); d.appendChild(act);
+  return d;
+}
+
+/* ---------------- assessment chart ---------------- */
+const SERIES=[['Start','البداية','#7C8A91'],['Mid','المنتصف','#C2703A'],['End','النهاية','#0E5A63']];
+
+function assessData(){
+  return SECTIONS[4].blocks
+    .filter(b=>b.t==='grid' && b.cols.some(c=>c.kind==='score'))
+    .map(b=>{
+      const cols=[1,2,3].map(ci=>{
+        const v=b.rows.map((r,ri)=>REC.values[`${b.k}.${ri}.${ci}`])
+          .map(Number).filter(x=>x>=1&&x<=5);
+        return v.length ? v.reduce((a,c)=>a+c,0)/v.length : null;
+      });
+      const m=b.en.match(/^([A-F])\.\s*(.+)$/);
+      return {letter:m?m[1]:'?', label:m?m[2]:b.en, ar:b.ar.replace(/^[^\s]+\s*/,''), cols};
+    });
+}
+
+function chartNode(){
+  const box=el('div','');
+  const D=assessData();
+  const any=D.some(d=>d.cols.some(v=>v!==null));
+  if(!any){
+    box.appendChild(el('div','empty','<h2>No scores yet</h2><p style="font-size:12.5px">Score the domains above and the profile will draw itself.</p>'));
+    return box;
+  }
+  const lg=el('div','legend');
+  SERIES.forEach(([en,ar,col],i)=>{
+    if(!D.some(d=>d.cols[i]!==null)) return;
+    lg.appendChild(el('span','',`<i style="background:${col}"></i><span class="en">${en}</span><span class="ar" dir="rtl">${ar}</span>`));
+  });
+  box.appendChild(lg);
+
+  const wrap=el('div','chartwrap');
+  wrap.appendChild(columnsSVG(D));
+  wrap.appendChild(deltaTable(D));
+  box.appendChild(wrap);
+  return box;
+}
+
+function columnsSVG(D){
+  const NS='http://www.w3.org/2000/svg';
+  const W=680, H=300, L=36, R=14, T=18, B=60;
+  const pw=W-L-R, ph=H-T-B;
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','Mean assessment score by domain for September, January and May');
+  const add=(tag,attrs,txt)=>{
+    const e=document.createElementNS(NS,tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]);
+    if(txt!=null) e.textContent=txt;
+    svg.appendChild(e); return e;
+  };
+  const y=v=>T+ph-(v/5)*ph;
+
+  for(let g=0;g<=5;g++){
+    add('line',{x1:L,y1:y(g),x2:L+pw,y2:y(g),
+                stroke:g?'#E4EBED':'#CFDADE','stroke-width':g?0.8:1.2});
+    add('text',{x:L-8,y:y(g)+3.5,'text-anchor':'end',
+      'font-family':"'IBM Plex Mono',monospace",'font-size':9,fill:'#7C8A91'},g);
+  }
+
+  const active=[0,1,2].filter(i=>D.some(d=>d.cols[i]!=null));
+  const gW=pw/D.length;
+  const bW=Math.min(30,(gW*0.68)/Math.max(1,active.length));
+
+  D.forEach((d,gi)=>{
+    const gx=L+gi*gW;
+    if(gi) add('line',{x1:gx,y1:T,x2:gx,y2:T+ph,stroke:'#F0F5F6','stroke-width':1});
+    const pad=(gW-bW*active.length)/2;
+    active.forEach((si,k)=>{
+      const v=d.cols[si];
+      if(v==null) return;
+      const x=gx+pad+k*bW, h=Math.max(2,(v/5)*ph);
+      add('rect',{x:x+1.5,y:y(v),width:Math.max(4,bW-3),height:h,fill:SERIES[si][2],rx:1.5});
+      add('text',{x:x+1.5+Math.max(4,bW-3)/2,y:y(v)-5,'text-anchor':'middle',
+        'font-family':"'IBM Plex Mono',monospace",'font-size':8.5,
+        'font-weight':500,fill:'#3E555F'}, v.toFixed(1));
+    });
+    add('text',{x:gx+gW/2,y:T+ph+21,'text-anchor':'middle',
+      'font-family':"'IBM Plex Mono',monospace",'font-size':12.5,
+      'font-weight':600,fill:'#16323F'}, d.letter);
+    const short=t=>t.length>20?t.slice(0,19)+'…':t;
+    add('text',{x:gx+gW/2,y:T+ph+36,'text-anchor':'middle','class':'en',
+      'font-family':"'IBM Plex Sans Arabic',sans-serif",'font-size':8,fill:'#7C8A91'}, short(d.label));
+    add('text',{x:gx+gW/2,y:T+ph+36,'text-anchor':'middle','class':'ar',
+      'font-family':"'IBM Plex Sans Arabic',sans-serif",'font-size':8.5,fill:'#7C8A91'}, short(d.ar));
+  });
+
+  add('line',{x1:L,y1:T+ph,x2:L+pw,y2:T+ph,stroke:'#CFDADE','stroke-width':1.2});
+  return svg;
+}
+
+function deltaTable(D){
+  const w=el('div','dtab');
+  const t=el('table','');
+  t.innerHTML=`<thead><tr><th>Domain</th><th style="text-align:center">Sept</th>
+    <th style="text-align:center">Jan</th><th style="text-align:center">May</th>
+    <th style="text-align:center">Change</th></tr></thead>`;
+  const tb=el('tbody','');
+  D.forEach(d=>{
+    const f=v=>v==null?'—':v.toFixed(1);
+    const first=d.cols.find(v=>v!==null);
+    const last=[...d.cols].reverse().find(v=>v!==null);
+    let ch='—', cls='';
+    if(first!=null && last!=null && last!==first){
+      const diff=last-first; ch=(diff>0?'+':'')+diff.toFixed(1); cls=diff>0?'up':'dn';
+    } else if(first!=null) ch='0.0';
+    const tr=el('tr','');
+    tr.innerHTML=`<td><b>${d.letter}</b> <span class="en">${esc(d.label)}</span><span class="ar" dir="rtl">${esc(d.ar)}</span></td>
+      <td class="n">${f(d.cols[0])}</td><td class="n">${f(d.cols[1])}</td><td class="n">${f(d.cols[2])}</td>
+      <td class="n ${cls}">${ch}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); w.appendChild(t);
+  w.appendChild(el('div','cap','Mean of scored items. Items marked — are left out.'));
+  return w;
+}
+
+function refreshChart(){
+  const host=document.getElementById('chartHost');
+  if(!host) return;
+  host.innerHTML=''; host.appendChild(chartNode());
+}
+
+/* ---------------- age, derived from date of birth ---------------- */
+function ageFrom(dob){
+  if(!dob) return null;
+  const d=new Date(dob);
+  if(isNaN(d)) return null;
+  const now=new Date();
+  if(d>now) return 'future';
+  let y=now.getFullYear()-d.getFullYear();
+  let m=now.getMonth()-d.getMonth();
+  if(now.getDate()<d.getDate()) m--;
+  if(m<0){ y--; m+=12; }
+  if(y<0||y>120) return null;
+  return {y,m};
+}
+
+function syncAge(){
+  const a=ageFrom(REC.values['id.dob']);
+  const val=(a&&a!=='future') ? String(a.y) : '';
+  if(REC.values['id.age']!==val){ REC.values['id.age']=val; queueSave(); }
+  const inp=document.getElementById('ageIn');
+  if(inp) inp.value=val;
+  const cap=document.getElementById('ageCap');
+  if(!cap) return;
+  if(a==='future'){ cap.textContent='That date is in the future'; cap.className='cap warn'; }
+  else if(!a){ cap.textContent='enter the date of birth'; cap.className='cap'; }
+  else {
+    cap.textContent=`${a.y} years ${a.m} month${a.m===1?'':'s'}`
+      + (a.y>=50?' · masters age group':'');
+    cap.className='cap'+(a.y<12?' warn':'');
+  }
+}
+
+function fieldNode(f){
+  const d=el('div','f'); d.style.gridColumn=`span ${f.w||4}`;
+  d.innerHTML=`<span class="flab"><span class="en">${esc(f.en)}</span><span class="ar" dir="rtl">${esc(f.ar)}</span></span>`;
+  const v=REC.values[f.k]||'';
+  let inp;
+  if(f.t==='area'){ inp=el('textarea'); inp.value=v; }
+  else { inp=el('input'); inp.type=f.t==='date'?'date':'text'; inp.value=v; }
+  if(f.k==='id.age'){
+    inp.id='ageIn'; inp.readOnly=true; inp.tabIndex=-1;
+    inp.classList.add('calc');
+    inp.title='Calculated from the date of birth';
+    const cap=el('div','cap'); cap.id='ageCap';
+    d.appendChild(inp); d.appendChild(cap);
+    return d;
+  }
+  inp.addEventListener('input',()=>{ REC.values[f.k]=inp.value; queueSave();
+    if(f.k==='id.dob') syncAge();
+    if(f.k.startsWith('log.')) refreshStrip(); });
+  d.appendChild(inp); return d;
+}
+
+function refreshStrip(){
+  const v=REC.values;
+  document.querySelectorAll('.mcell').forEach((c,i)=>{
+    const k=MKEY[i];
+    const a=parseFloat(v[`log.${k}.att`]), p=parseFloat(v[`log.${k}.plan`]);
+    const filled=!!(v[`log.${k}.date`]||v[`log.${k}.att`]);
+    let pct=0;
+    if(!isNaN(a)&&!isNaN(p)&&p>0) pct=Math.max(6,Math.min(100,a/p*100)); else if(filled) pct=40;
+    c.classList.toggle('done',filled); c.classList.toggle('empty',!filled);
+    c.querySelector('.mfill').style.height=pct+'%';
+  });
+}
+
+function gridNode(b,c){
+  const w=el('div','tblwrap'), t=el('table','tbl');
+  const hd=el('tr','');
+  b.cols.forEach(col=>{
+    const th=el('th','',`${esc(col.en)}<span class="ar" dir="rtl">${esc(col.ar)}</span>`);
+    if(col.w) th.style.width=col.w;
+    hd.appendChild(th);
+  });
+  t.appendChild(el('thead','')).appendChild(hd);
+  const tb=el('tbody','');
+  b.rows.forEach((row,ri)=>{
+    const tr=el('tr','');
+    b.cols.forEach((col,ci)=>{
+      const key=`${b.k}.${ri}.${ci}`;
+      const td=el('td','');
+      if(col.kind==='label' && row){
+        td.className='lab';
+        td.innerHTML=`<span class="en">${esc(row.en)}</span><span class="ar" dir="rtl">${esc(row.ar)}</span>`;
+      } else if(col.kind==='score'){
+        td.className='ctr'; td.appendChild(scoreNode(key,c));
+      } else if(col.kind==='check'){
+        td.className='ctr';
+        const cb=el('input'); cb.type='checkbox'; cb.style.cssText='width:15px;height:15px;accent-color:'+c;
+        cb.checked=!!REC.values[key];
+        cb.onchange=()=>{ REC.values[key]=cb.checked?1:0; queueSave(); };
+        td.appendChild(cb);
+      } else {
+        const inp=el('input'); inp.type='text'; inp.value=REC.values[key]||'';
+        inp.addEventListener('input',()=>{ REC.values[key]=inp.value; queueSave(); });
+        td.appendChild(inp);
+      }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); w.appendChild(t); return w;
+}
+
+function scoreNode(key,c){
+  const box=el('div','score'); box.style.setProperty('--c',c);
+  ['1','2','3','4','5','—'].forEach(lab=>{
+    const b=el('button','',lab);
+    const on = String(REC.values[key]||'')===lab;
+    b.setAttribute('aria-pressed', on?'true':'false');
+    b.onclick=()=>{
+      const cur=String(REC.values[key]||'');
+      REC.values[key] = cur===lab ? '' : lab;
+      box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',
+        x.textContent===REC.values[key]?'true':'false'));
+      queueSave(); refreshChart();
+    };
+    box.appendChild(b);
+  });
+  return box;
+}
+
+/* ---------------- photo ---------------- */
+$('#photoIn').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=300, H=Math.round(img.height*(W/img.width));
+      const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+      cv.getContext('2d').drawImage(img,0,0,W,H);
+      REC.photo=cv.toDataURL('image/jpeg',.72);
+      const r2=ROSTER.find(a=>a.id===CUR); if(r2) r2.photo=REC.photo;
+      saveNow(); renderAthlete();
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f); e.target.value='';
+};
+
+/* ---------------- PDF bridge ----------------
+   PDF field names are the schema keys with dots as underscores, so the two
+   formats map 1:1. '#n' suffixes appear where a name repeats in the master. */
+const HDR = {hdrname:'id.name', hdrfile:'id.fileno', hdrseason:'id.season', hdrcoach:'fc.coach'};
+const pdfKey = raw => raw.split('#')[0].replace(/_/g,'.');
+let PDFMODE='out';
+
+function needAthlete(){
+  if(CUR) return true;
+  alert('Open an archer first, then write their file to a PDF.');
+  return false;
+}
+
+async function pdfWrite(bytes){
+  const L=window.PDFLib;
+  const doc=await L.PDFDocument.load(bytes,{ignoreEncryption:true});
+  const form=doc.getForm(), v=REC.values;
+  let n=0, arabic=false, skipped=0;
+
+  for(const f of form.getFields()){
+    const raw=f.getName(), base=raw.split('#')[0], stem=base.split('_')[0];
+    if(stem==='photo'||stem==='sig'||stem==='sigdate') continue;
+    const val = HDR[stem] ? v[HDR[stem]] : v[pdfKey(raw)];
+    if(val===undefined||val===null||val==='') continue;
+    try{
+      if(f instanceof L.PDFCheckBox){ val?f.check():f.uncheck(); n++; }
+      else if(f instanceof L.PDFTextField){
+        const t=String(val); f.setText(t); n++;
+        if([...t].some(c=>c.charCodeAt(0)>255)) arabic=true;
+      }
+    }catch(e){ skipped++; }
+  }
+
+  if(REC.photo){
+    try{
+      const img=await doc.embedJpg(REC.photo);
+      form.getFields().filter(f=>f.getName().startsWith('photo'))
+          .forEach(b=>{ try{ b.setImage(img); }catch(e){} });
+    }catch(e){}
+  }
+
+  /* Arabic cannot be drawn by pdf-lib's built-in fonts, so in that case we let
+     the viewer render the values instead of baking them in. */
+  if(arabic) form.acroForm.dict.set(L.PDFName.of('NeedAppearances'), L.PDFBool.True);
+  const out=await doc.save({updateFieldAppearances:!arabic});
+
+  const name=(REC.values['id.name']||'archer').replace(/[^\w\u0600-\u06FF -]/g,'').trim()||'athlete';
+  const blob=new Blob([out],{type:'application/pdf'});
+  const u=URL.createObjectURL(blob), a=el('a');
+  a.href=u; a.download=`${name} — file.pdf`; a.click(); URL.revokeObjectURL(u);
+  status(`wrote ${n} fields to PDF`);
+  if(arabic) setTimeout(()=>alert(
+    'Done — '+n+' fields written.\n\nThis file contains Arabic, so open it in Adobe Acrobat Reader once and save it before printing. Acrobat draws the Arabic; other viewers may show those fields blank.'),150);
+}
+
+async function pdfReadIn(bytes){
+  const L=window.PDFLib;
+  const doc=await L.PDFDocument.load(bytes,{ignoreEncryption:true});
+  const form=doc.getForm();
+  let n=0;
+  for(const f of form.getFields()){
+    const raw=f.getName(), base=raw.split('#')[0], stem=base.split('_')[0];
+    if(stem==='photo'||stem==='sig'||stem==='sigdate') continue;
+    const key = HDR[stem] || pdfKey(raw);
+    try{
+      if(f instanceof L.PDFTextField){ const t=f.getText(); if(t&&t.trim()){ REC.values[key]=t; n++; } }
+      else if(f instanceof L.PDFCheckBox){ if(f.isChecked()){ REC.values[key]=1; n++; } }
+    }catch(e){}
+  }
+  if(!n){ alert('No filled fields found. Choose a PDF from this pack that someone has actually filled in.'); return; }
+  await saveNow(); renderAthlete();
+  status(`read ${n} fields from PDF`);
+}
+
+/* ---------------- toolbar ---------------- */
+$('#btnAdd').onclick=async()=>{
+  const id=uid();
+  ROSTER.push({id,name:'',fileNo:'',photo:'',summary:{}});
+  await sSet('roster',ROSTER); await sSet('ath:'+id,{values:{},photo:''});
+  await openAthlete(id); $('#nmIn')?.focus();
+};
+$('#btnDash').onclick=renderDash;
+$('#search').oninput=renderRoster;
+$('#acad').oninput=()=>sSet('meta',{academy:$('#acad').value});
+
+$('#btnPrint').onclick=()=>{
+  if(!CUR){ window.print(); return; }
+  window.print();
+};
+
+$('#docIn').onchange=async e=>{
+  const files=[...e.target.files]; e.target.value='';
+  if(!files.length||!PENDING) return;
+  for(const f of files) await attAdd(f,PENDING.group,PENDING.cat);
+  PENDING=null;
+};
+
+$('#btnPdfOut').onclick=()=>{ if(!needAthlete())return; PDFMODE='out';
+  alert('Choose a blank PDF from the pack (or the MASTER file). Your entries will be written into a copy of it.');
+  $('#pdfIn').click(); };
+$('#btnPdfIn').onclick=()=>{ if(!needAthlete())return; PDFMODE='in';
+  alert('Choose a filled PDF from the pack. Its entries will be read into this athlete.');
+  $('#pdfIn').click(); };
+$('#pdfIn').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!window.PDFLib){ alert('The PDF engine has not loaded. Check the connection and reload.'); e.target.value=''; return; }
+  status('working on the PDF…');
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{ await (PDFMODE==='out'? pdfWrite(r.result) : pdfReadIn(r.result)); }
+    catch(err){ console.error(err); alert('That PDF could not be used. Make sure it is one of the athlete-file PDFs and is not password protected.'); }
+  };
+  r.readAsArrayBuffer(f); e.target.value='';
+};
+
+$('#btnExport').onclick=async()=>{
+  const out={exported:new Date().toISOString(),academy:$('#acad').value,roster:ROSTER,records:{}};
+  out.attachments={};
+  for(const a of ROSTER){
+    const rec=await sGet('ath:'+a.id); out.records[a.id]=rec;
+    for(const f of ((rec&&rec.files)||[])) out.attachments[f.id]=await sGet('att:'+f.id);
+  }
+  const mb=JSON.stringify(out).length/1048576;
+  if(mb>45 && !confirm(`This backup is about ${mb.toFixed(0)} MB because of the uploaded documents. Continue?`)) return;
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
+  const u=URL.createObjectURL(blob), a=el('a');
+  a.href=u; a.download=`para-archery-files-${new Date().toISOString().slice(0,10)}.json`; a.click();
+  URL.revokeObjectURL(u); status('backup downloaded');
+};
+$('#btnImport').onclick=()=>$('#fileIn').click();
+$('#fileIn').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.roster) throw 0;
+      if(!confirm(`Restore ${d.roster.length} archer file(s)? This replaces everything currently in the app.`)) return;
+      ROSTER=d.roster; await sSet('roster',ROSTER);
+      for(const id in d.records) await sSet('ath:'+id,d.records[id]);
+      for(const id in (d.attachments||{})) if(d.attachments[id]) await sSet('att:'+id,d.attachments[id]);
+      if(d.academy){ $('#acad').value=d.academy; await sSet('meta',{academy:d.academy}); }
+      renderDash(); status('restored');
+    }catch(err){ alert('That file is not an archer-file backup. Choose the .json downloaded from Backup.'); }
+  };
+  r.readAsText(f); e.target.value='';
+};
+
+document.querySelectorAll('.langset button').forEach(b=>{
+  b.onclick=()=>{
+    document.body.dataset.lang=b.dataset.lang;
+    document.querySelectorAll('.langset button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+  };
+});
+
+/* ---------------- boot ---------------- */
+(async function boot(){
+  document.body.dataset.lang='both';
+  $('#main').innerHTML='<div class="pad"><div class="empty">Loading…</div></div>';
+  const meta=await sGet('meta'); if(meta&&meta.academy) $('#acad').value=meta.academy;
+  ROSTER = await sGet('roster') || [];
+  LOGM = new Date().getMonth();                  // Jan..Dec
+  renderRoster(); renderDash();
+})();
+</script>
